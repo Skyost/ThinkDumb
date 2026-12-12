@@ -1,8 +1,12 @@
 name: Release builds
 
-# Manual runs keep downloads in Actions. A published release also receives
-# each successful build, even if the other platform needs a retry.
+# Test workflow changes on main before the next release. Only a published
+# release receives the downloads, even if one platform needs a retry.
 on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/release.yml
   release:
     types: [published]
   workflow_dispatch:

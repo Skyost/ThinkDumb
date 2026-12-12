@@ -122,7 +122,7 @@ The [release configuration](pubspec.yaml) lets the tool update the version and b
 
 ### GitHub builds
 
-Run [Release builds](.github/workflows/release.yml) from the **Actions** tab to test a build. The workflow checks the generated Dart and Android translations, formatting, static analysis and tests. It then builds `thinkdumb-android.apk` and `thinkdumb-linux-x64.tar.gz` in parallel. Actions keeps the downloads for seven days.
+Run [Release builds](.github/workflows/release.yml) from the **Actions** tab to test a build. Changes to `.github/workflows/release.yml` on `main` also trigger a build. The workflow checks the generated Dart and Android translations, formatting, static analysis and tests. It then builds `thinkdumb-android.apk` and `thinkdumb-linux-x64.tar.gz` in parallel. Actions keeps the downloads for seven days.
 
 Publishing a GitHub release also runs the workflow and attaches each successful build to that release. A tag push alone does not trigger it. You can rerun a failed build without replacing downloads that already uploaded successfully.
 
