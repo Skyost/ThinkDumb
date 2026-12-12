@@ -1,0 +1,13 @@
+{
+  "title": "À propos de $app",
+  "version": "Version $number",
+  "versionUnavailable": "Version indisponible",
+  "privacy": "Confidentialité",
+  "storage": "Ta note est enregistrée en clair sur cet appareil. Think Dumb ne l’envoie à aucun serveur.",
+  "widget": "Toute personne qui voit ton écran d’accueil peut lire l’aperçu du widget.",
+  "licenses": "Licences",
+  "licenseError": "Impossible de charger les licences.",
+  "otherNotices": "Autres mentions",
+  "close": "Fermer",
+  "back": "Retour"
+}

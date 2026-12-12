@@ -1,0 +1,12 @@
+{
+  "label": "Pense-bête",
+  "hint": "Une idée à noter…",
+  "undo": "Annuler",
+  "redo": "Rétablir",
+  "bold": "Gras",
+  "italic": "Italique",
+  "strike": "Barré",
+  "highlight": "Surligner",
+  "bullets": "Liste à puces",
+  "checklist": "Cases à cocher"
+}

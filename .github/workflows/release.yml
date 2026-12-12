@@ -1,0 +1,172 @@
+name: Release builds
+
+# Manual runs keep downloads in Actions. A published release also receives
+# each successful build, even if the other platform needs a retry.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.release.id || github.run_id }}
+
+env:
+  FLUTTER_VERSION: '3.50.2'
+
+jobs:
+  check:
+    name: Analyze and test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Check translations, formatting, analysis and tests
+        run: |
+          flutter pub get --enforce-lockfile
+          dart run tool/generate.dart
+          # Include newly generated files as well as changes to tracked resources.
+          git status --short -- lib/i18n android/app/src/main/res
+          test -z "$(git status --porcelain -- lib/i18n android/app/src/main/res)"
+          dart format --output=none --set-exit-if-changed lib test tool
+          flutter analyze --no-pub
+          flutter test --no-pub
+
+  build:
+    name: Build ${{ matrix.platform }}
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Android
+            asset: thinkdumb-android.apk
+          - platform: Linux
+            asset: thinkdumb-linux-x64.tar.gz
+    env:
+      RELEASE_ASSET: ${{ matrix.asset }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Install Linux desktop dependencies
+        if: matrix.platform == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev
+
+      - uses: actions/setup-java@v5
+        if: matrix.platform == 'Android'
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Fetch dependencies
+        run: |
+          flutter pub get --enforce-lockfile
+          mkdir -p dist
+
+      - name: Build and verify signed Android APK
+        if: matrix.platform == 'Android'
+        shell: bash
+        env:
+          ANDROID_RELEASE_KEYSTORE_BASE64: ${{ secrets.ANDROID_RELEASE_KEYSTORE_BASE64 }}
+          ANDROID_RELEASE_STORE_PASSWORD: ${{ secrets.ANDROID_RELEASE_STORE_PASSWORD }}
+          ANDROID_RELEASE_ALIAS: ${{ secrets.ANDROID_RELEASE_ALIAS }}
+          ANDROID_RELEASE_KEY_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEY_PASSWORD }}
+        run: |
+          : "${ANDROID_RELEASE_KEYSTORE_BASE64:?Missing Android keystore}"
+          : "${ANDROID_RELEASE_STORE_PASSWORD:?Missing keystore password}"
+          : "${ANDROID_RELEASE_ALIAS:?Missing key alias}"
+          : "${ANDROID_RELEASE_KEY_PASSWORD:?Missing key password}"
+
+          umask 077
+          ANDROID_RELEASE_STORE_FILE=$(mktemp "$RUNNER_TEMP/thinkdumb-XXXXXXXX.jks")
+          export ANDROID_RELEASE_STORE_FILE
+          trap 'rm -f -- "$ANDROID_RELEASE_STORE_FILE"' EXIT
+          printf '%s' "$ANDROID_RELEASE_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_RELEASE_STORE_FILE"
+          unset ANDROID_RELEASE_KEYSTORE_BASE64
+
+          # Verify the exact certificate so a debug-signed APK can never ship.
+          expected=$(keytool -exportcert -keystore "$ANDROID_RELEASE_STORE_FILE" \
+            -storepass:env ANDROID_RELEASE_STORE_PASSWORD -alias "$ANDROID_RELEASE_ALIAS" \
+            | sha256sum | cut -d ' ' -f 1)
+          flutter build apk --release --no-pub
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          apksigner=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          certificates=$("$apksigner" verify --print-certs "$apk")
+          grep -Fxiq "Signer #1 certificate SHA-256 digest: $expected" <<< "$certificates"
+          cp "$apk" "dist/$RELEASE_ASSET"
+
+      - name: Build Linux archive
+        if: matrix.platform == 'Linux'
+        shell: bash
+        run: |
+          flutter build linux --release --no-pub
+          tar -czf "dist/$RELEASE_ASSET" -C build/linux/x64/release --transform 's,^bundle,thinkdumb,' bundle
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ${{ matrix.asset }}
+          path: dist/${{ matrix.asset }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+          overwrite: true
+
+  publish:
+    name: Attach downloads to the GitHub release
+    needs: [check, build]
+    if: ${{ !cancelled() && github.event_name == 'release' && needs.check.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: thinkdumb-*
+          path: dist
+          merge-multiple: true
+
+      - name: Upload missing release assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ github.event.release.id }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          assets=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets" --paginate --jq '.[] | [.state, .name] | @tsv')
+          for file in dist/thinkdumb-android.apk dist/thinkdumb-linux-x64.tar.gz; do
+            [[ -f "$file" ]] || continue
+            name=${file##*/}
+            if grep -Fxq "uploaded"$'\t'"$name" <<< "$assets"; then
+              continue
+            fi
+            # Only replace an incomplete placeholder left by a failed upload.
+            flags=()
+            if grep -Fxq "starter"$'\t'"$name" <<< "$assets"; then
+              flags+=(--clobber)
+            fi
+            gh release upload --repo "$GITHUB_REPOSITORY" "${flags[@]}" -- "$RELEASE_TAG" "$file"
+          done

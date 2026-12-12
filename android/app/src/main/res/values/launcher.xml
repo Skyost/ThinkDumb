@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Adaptive launchers resolve the versioned mipmap instead. -->
+    <item type="mipmap" name="ic_launcher">@drawable/ic_note</item>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The 48-unit drawing occupies 81 of the 108 dp layer. This keeps the
+     outer corners of the folded note inside the 66 dp circular safe zone. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/ic_note_symbol"
+    android:inset="12.5%" />

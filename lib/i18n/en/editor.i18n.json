@@ -1,0 +1,12 @@
+{
+  "label": "Note",
+  "hint": "What’s on your mind?",
+  "undo": "Undo",
+  "redo": "Redo",
+  "bold": "Bold",
+  "italic": "Italic",
+  "strike": "Strikethrough",
+  "highlight": "Highlight",
+  "bullets": "Bulleted list",
+  "checklist": "Checklist"
+}

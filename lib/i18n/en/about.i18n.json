@@ -1,0 +1,13 @@
+{
+  "title": "About $app",
+  "version": "Version $number",
+  "versionUnavailable": "Version unavailable",
+  "privacy": "Privacy",
+  "storage": "Your note is saved on this device without encryption. Think Dumb never sends it to a server.",
+  "widget": "Anyone who can see your home screen can read the widget preview.",
+  "licenses": "Licenses",
+  "licenseError": "Couldn’t load the licenses.",
+  "otherNotices": "Other notices",
+  "close": "Close",
+  "back": "Back"
+}

@@ -1,0 +1,8 @@
+{
+  "opening": "Opening note",
+  "openFailed": "Couldn’t read the note. The file is unchanged.",
+  "saved": "Saved",
+  "saving": "Saving…",
+  "saveFailed": "Note not saved",
+  "retry": "Retry"
+}

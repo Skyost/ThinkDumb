@@ -1,0 +1,13 @@
+base_locale: en
+input_directory: lib/i18n
+input_file_pattern: .i18n.json
+output_directory: lib/i18n
+output_file_name: translations.g.dart
+namespaces: true
+flutter_integration: true
+lazy: false
+flat_map: false
+timestamp: false
+format:
+  enabled: true
+  width: 200

@@ -1,0 +1,8 @@
+{
+  "opening": "Ouverture de la note",
+  "openFailed": "Impossible de lire la note. Le fichier a été conservé.",
+  "saved": "Enregistré",
+  "saving": "Enregistrement…",
+  "saveFailed": "Note non enregistrée",
+  "retry": "Réessayer"
+}
