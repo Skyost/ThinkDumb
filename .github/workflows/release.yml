@@ -107,15 +107,22 @@ jobs:
           printf '%s' "$ANDROID_RELEASE_KEYSTORE_BASE64" | base64 --decode > "$ANDROID_RELEASE_STORE_FILE"
           unset ANDROID_RELEASE_KEYSTORE_BASE64
 
-          # Verify the exact certificate so a debug-signed APK can never ship.
+          # Hash the DER certificate from the upload keystore.
           expected=$(keytool -exportcert -keystore "$ANDROID_RELEASE_STORE_FILE" \
             -storepass:env ANDROID_RELEASE_STORE_PASSWORD -alias "$ANDROID_RELEASE_ALIAS" \
             | sha256sum | cut -d ' ' -f 1)
           flutter build apk --release --no-pub
           apk=build/app/outputs/flutter-apk/app-release.apk
           apksigner=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
-          certificates=$("$apksigner" verify --print-certs "$apk")
-          grep -Fxiq "Signer #1 certificate SHA-256 digest: $expected" <<< "$certificates"
+
+          # Build Tools 37 changed the signer labels. Decode the verified PEM
+          # certificate so the comparison is independent of the display format.
+          actual=$("$apksigner" verify --print-certs-pem "$apk" \
+            | openssl x509 -outform DER | sha256sum | cut -d ' ' -f 1)
+          if [[ "$actual" != "$expected" ]]; then
+            echo "::error::The APK signing certificate does not match the Android upload key."
+            exit 1
+          fi
           cp "$apk" "dist/$RELEASE_ASSET"
 
       - name: Build Linux archive
