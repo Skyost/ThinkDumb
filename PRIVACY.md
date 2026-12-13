@@ -1,7 +1,5 @@
 # Think Dumb privacy policy
 
-[Français](#règles-de-confidentialité-de-think-dumb)
-
 **13 December 2026** · Hugo Delaunay (Skyost)
 
 Think Dumb works offline. The app does not collect or share personal data. It has no accounts, advertising, analytics or cloud sync.
@@ -20,24 +18,4 @@ Depending on your settings, your operating system may back up this data or trans
 
 For privacy questions, [contact Hugo Delaunay (Skyost)](https://skyost.eu/#contact). You don’t need to send your note.
 
----
-
-# Règles de confidentialité de Think Dumb
-
-**13 décembre 2026** · Hugo Delaunay (Skyost)
-
-Think Dumb fonctionne hors connexion. L’application ne collecte ni ne partage de données personnelles. Elle fonctionne sans compte, sans publicité, sans outil de mesure d’audience et sans synchronisation en ligne.
-
-## Ta note et le widget
-
-Think Dumb enregistre le texte, la mise en forme et les cases à cocher dans son espace privé sur ton appareil. Tu retrouves ainsi ta note à chaque ouverture. L’application ne chiffre pas ce fichier et ne l’envoie à aucun serveur.
-
-Sur Android, l’application conserve aussi un court aperçu de la note sur ton appareil. Si tu ajoutes le widget, ton lanceur d’applications affiche cet aperçu. Toute personne qui voit ton écran d’accueil peut le lire. Retirer le widget masque l’aperçu et conserve ta note.
-
-## Conservation et suppression des données
-
-L’application conserve ta note jusqu’à ce que tu la modifies ou la supprimes. Sur Android, pour supprimer la note et son aperçu de ton appareil, efface les données de l’application dans les paramètres système ou désinstalle Think Dumb. Sur Linux, ferme l’application et supprime le fichier `note.json` de son dossier de données, généralement `~/.local/share/fr.skyost.thinkdumb/`.
-
-Selon tes réglages, ton système peut sauvegarder ces données ou les transférer vers un autre appareil. Supprimer la copie locale n’efface pas forcément les sauvegardes existantes. Tu peux les gérer séparément auprès de ton service de sauvegarde.
-
-Pour toute question sur la confidentialité, [contacte Hugo Delaunay (Skyost)](https://skyost.eu/#contact). Tu n’as pas besoin de lui envoyer ta note.
+[Think Dumb terms of use](https://gmr.skyost.eu/Skyost/ThinkDumb/main/TERMS.md/)
