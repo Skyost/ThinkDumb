@@ -16,6 +16,11 @@ import 'package:thinkdumb/note/note.dart';
 import 'package:thinkdumb/note/note_controller.dart';
 import 'package:thinkdumb/note/note_store.dart';
 
+import 'play.dart';
+
+/// Store artwork and ordinary README captures have separate destinations.
+const _play = bool.fromEnvironment('SCREENSHOT_PLAY');
+
 /// Destination supplied by the CLI so ordinary tests cannot overwrite images.
 const _output = String.fromEnvironment('SCREENSHOT_DIRECTORY');
 
@@ -121,43 +126,75 @@ void main() {
     if (_language.isNotEmpty && _language != locale.languageCode) {
       continue;
     }
-    final store = _SampleStore(_sampleNote(locale));
+    final Note trip = _sampleNote(locale);
+    if (_play) {
+      final artwork = PlayArtwork(_output, locale);
+      test('${locale.languageCode} Play branding and native widget', () async {
+        await artwork.branding();
+        await artwork.widget();
+      });
+      for (final PlayScene scene in PlayScene.values.where((scene) => scene != PlayScene.widget)) {
+        _capture(
+          '${locale.languageCode}/${scene.name}',
+          locale,
+          artwork.example(scene, trip),
+          TargetPlatform.android,
+          const Size(360, 640),
+          scene == PlayScene.list ? Brightness.dark : Brightness.light,
+          play: (artwork: artwork, scene: scene),
+        );
+      }
+      test('${locale.languageCode} gallery preview', artwork.preview);
+      continue;
+    }
     for (final MapEntry(key: platform, value: size) in _viewports.entries) {
       for (final Brightness brightness in Brightness.values) {
         final name = '${locale.languageCode}/${platform.name}-${brightness.name}.png';
-        testWidgets(name, (tester) async {
-          debugDefaultTargetPlatformOverride = platform;
-          tester.platformDispatcher.platformBrightnessTestValue = brightness;
-          tester.view.devicePixelRatio = _scale;
-          tester.view.physicalSize = size * _scale;
-          addTearDown(() {
-            debugDefaultTargetPlatformOverride = null;
-            tester.platformDispatcher.clearPlatformBrightnessTestValue();
-            tester.view.reset();
-          });
-
-          LocaleSettings.setLocaleSync(locale);
-          await tester.pumpWidget(
-            RepaintBoundary(
-              key: _surface,
-              child: ProviderScope(
-                overrides: [
-                  noteStoreProvider.overrideWithValue(store),
-                  homePreviewProvider.overrideWithValue(null),
-                ],
-                child: TranslationProvider(child: const ThinkDumbApp()),
-              ),
-            ),
-          );
-          await tester.pumpAndSettle();
-          FocusManager.instance.primaryFocus?.unfocus();
-          await tester.pumpAndSettle();
-          expect(find.byType(FleatherEditor), findsOneWidget);
-          expect(find.text(locale.translations.storage.saved), findsOneWidget);
-          final RenderRepaintBoundary boundary = tester.renderObject(find.byKey(_surface));
-          await tester.runAsync(() => _save(boundary, File('$_output/$name')));
-        });
+        _capture(name, locale, trip, platform, size, brightness);
       }
     }
   }
+}
+
+/// Drives the actual app in both modes. Only the data store and platform calls are replaced.
+void _capture(String name, AppLocale locale, Note sample, TargetPlatform platform, Size size, Brightness brightness, {({PlayArtwork artwork, PlayScene scene})? play}) {
+  final double scale = play == null ? _scale : 3;
+  testWidgets(name, (tester) async {
+    debugDefaultTargetPlatformOverride = platform;
+    tester.platformDispatcher.platformBrightnessTestValue = brightness;
+    tester.view.devicePixelRatio = scale;
+    tester.view.physicalSize = size * scale;
+    addTearDown(() {
+      debugDefaultTargetPlatformOverride = null;
+      tester.platformDispatcher.clearPlatformBrightnessTestValue();
+      tester.view.reset();
+    });
+
+    LocaleSettings.setLocaleSync(locale);
+    await tester.pumpWidget(
+      RepaintBoundary(
+        key: _surface,
+        child: ProviderScope(
+          overrides: [
+            noteStoreProvider.overrideWithValue(_SampleStore(sample)),
+            homePreviewProvider.overrideWithValue(null),
+          ],
+          child: TranslationProvider(child: const ThinkDumbApp()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    expect(find.byType(FleatherEditor), findsOneWidget);
+    expect(find.text(locale.translations.storage.saved), findsOneWidget);
+    final RenderRepaintBoundary boundary = tester.renderObject(find.byKey(_surface));
+    await tester.runAsync(() async {
+      if (play != null) {
+        await play.artwork.screenshot(play.scene, await boundary.toImage(pixelRatio: scale));
+      } else {
+        await _save(boundary, File('$_output/$name'));
+      }
+    });
+  });
 }

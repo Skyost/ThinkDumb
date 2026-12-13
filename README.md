@@ -32,7 +32,7 @@ The app opens straight to your note. Highlight a departure time, check off a sho
 
 **On Linux**, click the pin to keep the window above other apps for the current session. Launching Think Dumb again brings the same window forward. Some Wayland compositors may ignore the pin request.
 
-Select the **ⓘ** button in the header to check the installed version and read how Think Dumb handles your note. Choose **Licenses** to browse the app’s MIT license and third-party notices offline.
+Select the **ⓘ** button in the header to check the installed version and read how Think Dumb handles your note. The [privacy policy](PRIVACY.md) also explains how to delete local data and how system backups may affect it. Choose **Licenses** to browse the app’s MIT license and third-party notices offline.
 
 Select text to apply **bold**, *italic*, ~~strikethrough~~ or a highlight. You can also choose a style before typing. The toolbar supports bullets and checklists, and the header keeps undo and redo within reach.
 
@@ -108,6 +108,25 @@ The [screenshot tool](tool/screenshots.dart) renders the actual editor in Flutte
 
 The renderer uses [sample notes](tool/screenshots/notes/) and an in-memory store. It never opens your note or publishes a widget preview. The [home screen image](docs/android-widget-fr.png) above was captured separately on an Android emulator. To refresh it, add the widget to a test launcher and take a device screenshot.
 
+#### Google Play artwork
+
+```sh
+dart run tool/screenshots.dart --play
+dart run tool/screenshots.dart --play --locale fr --output build/play-preview
+```
+
+Open `build/google-play/metadata/preview-fr-FR.png` or `preview-en-US.png` to review the gallery. The first command generates both languages, with four 1080 × 1920 phone screenshots, a 1024 × 500 feature graphic and a 512 × 512 icon in each locale’s `images/` directory. The second command renders only the French set in a separate directory.
+
+Edit the captions and sample notes in [play-en.json](tool/screenshots/notes/play-en.json) and [play-fr.json](tool/screenshots/notes/play-fr.json). The first screen shares the README itinerary. The other editor screens show a shopping list and a change of plans. The widget uses [real launcher captures](tool/screenshots/widget/) because Flutter’s test engine cannot display Android widgets. To refresh those inputs, capture the whole 1080 × 1920 home screen on a test device with a sample note in the matching language.
+
+The generator runs locally without a phone or a Play account. Store descriptions and notes by Android version code live in [play/metadata](play/metadata/). To validate the text and the generated images together, run the following commands after generating the full set.
+
+```sh
+cp -R play/metadata/. build/google-play/metadata/
+gplay metadata validate --dir build/google-play/metadata
+gplay validate screenshots --dir build/google-play/metadata
+```
+
 ### Releases
 
 Use Conventional Commits such as `feat(editor): Add checklists.` in a Git checkout. When you’re ready to cut a release, run the interactive command from the project root.
@@ -119,6 +138,16 @@ dart run release
 Review the proposed version **including the build number**. On a repository without tags, the tool can create a baseline tag on the first commit and propose an initial version. Enter the intended version explicitly if the proposal differs.
 
 The [release configuration](pubspec.yaml) lets the tool update the version and build number in `pubspec.yaml` and prepend a dated entry to [CHANGELOG.md](CHANGELOG.md). The default filters skip the `docs`, `version` and `deps` scopes and the `test` type. Review the changes before accepting the separate Git prompts.
+
+For Google Play, use a signed Android App Bundle. Set `ANDROID_RELEASE_STORE_FILE` to the absolute keystore path and supply the password and alias variables listed below. Check the highest version code already uploaded to Play, including drafts, before choosing the build number in `pubspec.yaml`.
+
+```sh
+: "${ANDROID_RELEASE_STORE_FILE:?Set the upload keystore path}"
+flutter build appbundle --release
+gplay preflight --file build/app/outputs/bundle/release/app-release.aab
+```
+
+The [public privacy policy](https://gmr.skyost.eu/Skyost/ThinkDumb/main/PRIVACY.md/) is generated from [PRIVACY.md](PRIVACY.md). Regenerate [Github Markdown Render](https://github.com/Skyost/GithubMarkdownRender) after changing the policy.
 
 ### GitHub builds
 

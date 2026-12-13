@@ -1,0 +1,26 @@
+{
+  "tagline": "Ton pense-bête à portée de main.",
+  "captions": {
+    "note": ["Une idée à noter ?", "Ta note s’ouvre dès le lancement."],
+    "widget": ["Sur l’écran d’accueil", "Touche le widget pour modifier ta note."],
+    "list": ["Ta liste de courses", "Coche chaque article, même hors connexion."],
+    "format": ["Repère l’essentiel", "Barre l’ancien horaire et surligne le nouveau."]
+  },
+  "shopping": {
+    "title": "Le marché du dimanche",
+    "sections": [
+      ["Pour le pique-nique", "Baguette aux graines", "Fromage de brebis", "Tomates cerises", "Pêches blanches"],
+      ["Chez le fleuriste", "Un bouquet de pivoines", "Du basilic en pot"]
+    ],
+    "reminder": "Penser à prendre le panier !"
+  },
+  "plans": {
+    "title": "Cinéma en plein air",
+    "old": "Vendredi à 20 h",
+    "new": "Samedi à 21 h 30",
+    "place": "Au parc, près du kiosque",
+    "bring": "Dans le sac",
+    "items": ["Un grand plaid", "Une lampe de poche", "Des verres pour tout le monde"],
+    "reminder": "Retrouver Lou à l’entrée nord."
+  }
+}

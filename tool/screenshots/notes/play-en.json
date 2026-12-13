@@ -1,0 +1,26 @@
+{
+  "tagline": "One sticky note, always within reach.",
+  "captions": {
+    "note": ["Got an idea?", "Open straight to your note."],
+    "widget": ["Keep it in sight", "Tap the widget to edit your note."],
+    "list": ["Check things off", "Work through your list, even offline."],
+    "format": ["Make it stand out", "Cross out the old time. Highlight the new one."]
+  },
+  "shopping": {
+    "title": "Sunday market",
+    "sections": [
+      ["For the picnic", "Seeded baguette", "Sheep’s milk cheese", "Cherry tomatoes", "White peaches"],
+      ["At the flower stall", "A bunch of peonies", "A pot of basil"]
+    ],
+    "reminder": "Remember the basket!"
+  },
+  "plans": {
+    "title": "Outdoor movie night",
+    "old": "Friday at 8 pm",
+    "new": "Saturday at 9:30 pm",
+    "place": "In the park by the bandstand",
+    "bring": "What to bring",
+    "items": ["A big blanket", "A flashlight", "Cups for everyone"],
+    "reminder": "Meet Lou at the north entrance."
+  }
+}

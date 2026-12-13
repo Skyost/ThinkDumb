@@ -1,0 +1,1 @@
+Un pense-bête avec cases à cocher, enregistrement automatique et widget.
