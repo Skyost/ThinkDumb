@@ -12,7 +12,6 @@ import 'package:thinkdumb/main.dart';
 import 'package:thinkdumb/note/note.dart';
 import 'package:thinkdumb/note/note_controller.dart';
 import 'package:thinkdumb/note/note_store.dart';
-import 'package:thinkdumb/platform/home_preview.dart';
 
 /// In-memory storage with controllable failures for each test.
 class _Store extends NoteStore {
@@ -44,7 +43,7 @@ class _Store extends NoteStore {
   }
 }
 
-/// Opens the French editor with predictable storage and launcher support.
+/// Opens the French editor with predictable storage.
 Future<void> _open(WidgetTester tester, _Store store, {List<Override> overrides = const []}) async {
   LocaleSettings.setLocaleSync(AppLocale.fr);
   await tester.pumpWidget(
@@ -52,7 +51,6 @@ Future<void> _open(WidgetTester tester, _Store store, {List<Override> overrides 
       overrides: [
         noteStoreProvider.overrideWithValue(store),
         homePreviewProvider.overrideWithValue(null),
-        canPinWidgetProvider.overrideWith((_) => true),
         ...overrides,
       ],
       child: TranslationProvider(child: const ThinkDumbApp()),
@@ -154,7 +152,8 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await _open(tester, _Store());
     expect(find.text('Think Dumb'), findsOneWidget);
-    expect(_tool('Ajouter le widget à l’écran d’accueil').hitTestable(), findsOneWidget);
+    expect(_tool('À propos de Think Dumb').hitTestable(), findsOneWidget);
+    expect(find.byIcon(FLucideIcons.layoutGridPlus), findsNothing);
     expect(find.bySemanticsLabel('Gras'), findsOneWidget);
     final FleatherController controller = _controller(tester);
     await tester.binding.setSurfaceSize(const Size(620, 150));

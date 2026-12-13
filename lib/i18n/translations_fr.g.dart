@@ -116,8 +116,6 @@ class _Translations$homeWidget$fr implements Translations$homeWidget$en {
 
   // Translations
   @override
-  String get pin => 'Ajouter le widget à l’écran d’accueil';
-  @override
   String get description => 'Touche le pense-bête pour ouvrir Think Dumb.';
   @override
   String get empty => 'Touche ici pour écrire une note…';

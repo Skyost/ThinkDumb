@@ -15,7 +15,6 @@ import 'package:thinkdumb/main.dart';
 import 'package:thinkdumb/note/note.dart';
 import 'package:thinkdumb/note/note_controller.dart';
 import 'package:thinkdumb/note/note_store.dart';
-import 'package:thinkdumb/platform/home_preview.dart';
 
 /// Destination supplied by the CLI so ordinary tests cannot overwrite images.
 const _output = String.fromEnvironment('SCREENSHOT_DIRECTORY');
@@ -145,7 +144,6 @@ void main() {
                 overrides: [
                   noteStoreProvider.overrideWithValue(store),
                   homePreviewProvider.overrideWithValue(null),
-                  canPinWidgetProvider.overrideWith((_) => true),
                 ],
                 child: TranslationProvider(child: const ThinkDumbApp()),
               ),

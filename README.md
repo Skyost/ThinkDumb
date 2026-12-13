@@ -28,7 +28,7 @@ The app opens straight to your note. Highlight a departure time, check off a sho
 
 ## Keep your note in sight
 
-**On Android**, tap the grid icon in the header or choose Think Dumb from your launcher’s widget picker. Resize the widget to fit your home screen. Tap anywhere on the preview, including a checkbox, to open the editor. The widget is read-only, and anyone who can see your home screen can read it.
+**On Android**, choose Think Dumb from your launcher’s widget picker. Resize the widget to fit your home screen. Tap anywhere on the preview, including a checkbox, to open the editor. The widget is read-only, and anyone who can see your home screen can read it.
 
 **On Linux**, click the pin to keep the window above other apps for the current session. Launching Think Dumb again brings the same window forward. Some Wayland compositors may ignore the pin request.
 

@@ -1,5 +1,4 @@
 {
-  "pin": "Add widget to home screen",
   "description": "Tap the note to open Think Dumb.",
   "empty": "Tap to write a note…",
   "updateFailed": "Note saved, widget not updated"

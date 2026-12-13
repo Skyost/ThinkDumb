@@ -13,7 +13,6 @@ import 'package:thinkdumb/constants/app_spacing.dart';
 import 'package:thinkdumb/constants/app_typography.dart';
 import 'package:thinkdumb/i18n/translations.g.dart';
 import 'package:thinkdumb/note/note_controller.dart';
-import 'package:thinkdumb/platform/home_preview.dart';
 import 'package:thinkdumb/platform/window_pin.dart';
 import 'package:thinkdumb/ui/about_dialog.dart';
 import 'package:thinkdumb/ui/note_logo.dart';
@@ -61,7 +60,6 @@ class NoteHeader extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final _History? history = ref.watch(_historyProvider(controller)).value;
-    final bool canPin = defaultTargetPlatform == TargetPlatform.android && ref.watch(canPinWidgetProvider).value == true;
     final SaveState state = ref.watch(noteProvider.select((value) => value.requireValue.status));
     final FThemeData theme = context.theme;
     final Translations strings = context.t;
@@ -102,12 +100,6 @@ class NoteHeader extends ConsumerWidget {
                       onPress: () => showAppAbout(context),
                     ),
                     if (defaultTargetPlatform == TargetPlatform.linux) const _PinButton(),
-                    if (canPin)
-                      _Tool(
-                        label: strings.homeWidget.pin,
-                        icon: FLucideIcons.layoutGridPlus,
-                        onPress: requestHomeWidget,
-                      ),
                   ],
                 ),
               ],

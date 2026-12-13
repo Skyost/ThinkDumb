@@ -135,9 +135,6 @@ class Translations$homeWidget$en {
 
   // Translations
 
-  /// en: 'Add widget to home screen'
-  String get pin => 'Add widget to home screen';
-
   /// en: 'Tap the note to open Think Dumb.'
   String get description => 'Tap the note to open Think Dumb.';
 

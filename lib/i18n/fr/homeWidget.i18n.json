@@ -1,5 +1,4 @@
 {
-  "pin": "Ajouter le widget à l’écran d’accueil",
   "description": "Touche le pense-bête pour ouvrir Think Dumb.",
   "empty": "Touche ici pour écrire une note…",
   "updateFailed": "Note enregistrée, widget non actualisé"
