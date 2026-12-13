@@ -62,11 +62,15 @@ class _Translations$about$fr implements Translations$about$en {
   @override
   String get versionUnavailable => 'Version indisponible';
   @override
-  String get privacy => 'Confidentialité';
+  String get privacy => 'Règles de confidentialité';
   @override
-  String get storage => 'Ta note est enregistrée en clair sur cet appareil. Think Dumb ne l’envoie à aucun serveur.';
+  String get storage => 'Think Dumb garde ta note en clair sur cet appareil, sans collecte ni partage de données.';
   @override
-  String get widget => 'Toute personne qui voit ton écran d’accueil peut lire l’aperçu du widget.';
+  String get widget => 'L’aperçu du widget est visible sur ton écran d’accueil.';
+  @override
+  String get androidStorage => 'Efface les données de l’appli pour supprimer la note et son aperçu. Android peut les sauvegarder ou les transférer selon tes réglages.';
+  @override
+  String get contact => 'Contacter Hugo Delaunay (Skyost) sur skyost.eu/#contact';
   @override
   String get licenses => 'Licences';
   @override

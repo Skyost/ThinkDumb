@@ -62,7 +62,11 @@ class _AboutContent extends ConsumerWidget {
                 ],
               ),
               Text(strings.storage, style: theme.typography.body.sm),
-              if (defaultTargetPlatform == TargetPlatform.android) Text(strings.widget, style: theme.typography.body.sm),
+              if (defaultTargetPlatform == TargetPlatform.android) ...[
+                Text(strings.widget, style: theme.typography.body.sm),
+                Text(strings.androidStorage, style: theme.typography.body.sm),
+                Text(strings.contact, style: theme.typography.body.sm),
+              ],
             ],
           ),
           SizedBox(

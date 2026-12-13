@@ -63,14 +63,20 @@ class Translations$about$en {
   /// en: 'Version unavailable'
   String get versionUnavailable => 'Version unavailable';
 
-  /// en: 'Privacy'
-  String get privacy => 'Privacy';
+  /// en: 'Privacy policy'
+  String get privacy => 'Privacy policy';
 
-  /// en: 'Your note is saved on this device without encryption. Think Dumb never sends it to a server.'
-  String get storage => 'Your note is saved on this device without encryption. Think Dumb never sends it to a server.';
+  /// en: 'Think Dumb saves your note on this device without encrypting it. The app doesn’t collect or share your data.'
+  String get storage => 'Think Dumb saves your note on this device without encrypting it. The app doesn’t collect or share your data.';
 
   /// en: 'Anyone who can see your home screen can read the widget preview.'
   String get widget => 'Anyone who can see your home screen can read the widget preview.';
+
+  /// en: 'Clear the app’s storage to delete the note and preview. Android may back them up or transfer them to another device, depending on your settings.'
+  String get androidStorage => 'Clear the app’s storage to delete the note and preview. Android may back them up or transfer them to another device, depending on your settings.';
+
+  /// en: 'Contact Hugo Delaunay (Skyost) at skyost.eu/#contact.'
+  String get contact => 'Contact Hugo Delaunay (Skyost) at skyost.eu/#contact.';
 
   /// en: 'Licenses'
   String get licenses => 'Licenses';
