@@ -9,6 +9,9 @@
     <a href="CHANGELOG.md">Changelog</a> ·
     <a href="LICENSE">MIT license</a>
   </p>
+  <p>
+    <a href="https://play.google.com/store/apps/details?id=fr.skyost.thinkdumb"><img src="docs/google-play.png" height="48" alt="Get Think Dumb on Google Play"></a>
+  </p>
 </div>
 
 <p align="center">
