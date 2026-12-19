@@ -7,6 +7,7 @@ import 'package:thinkdumb/about/app_info.dart';
 import 'package:thinkdumb/constants/app_constants.dart';
 import 'package:thinkdumb/constants/app_spacing.dart';
 import 'package:thinkdumb/i18n/translations.g.dart';
+import 'package:thinkdumb/ui/recovery_view.dart';
 
 /// Uses the same back navigation for the package index and individual notices.
 class _LicensesPage extends ConsumerWidget {
@@ -28,19 +29,9 @@ class _LicensesPage extends ConsumerWidget {
       .watch(licensesProvider)
       .when(
         loading: () => Center(child: FCircularProgress(semanticsLabel: context.t.about.licenses)),
-        error: (_, _) => Center(
-          child: SingleChildScrollView(
-            child: Column(
-              spacing: AppSpacing.recoveryGap,
-              children: [
-                Text(context.t.about.licenseError),
-                FButton(
-                  onPress: () => ref.invalidate(licensesProvider),
-                  child: Text(context.t.storage.retry),
-                ),
-              ],
-            ),
-          ),
+        error: (_, _) => RecoveryView(
+          message: context.t.about.licenseError,
+          onRetry: () => ref.invalidate(licensesProvider),
         ),
         data: (packages) => FTileGroup.builder(
           count: packages.length,

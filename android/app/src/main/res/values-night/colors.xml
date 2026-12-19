@@ -1,3 +1,5 @@
 <resources>
+    <!-- Matches AppColors while Flutter starts. -->
+    <color name="editor_paper">#171716</color>
     <color name="widget_ink">@color/widget_ink_dark</color>
 </resources>

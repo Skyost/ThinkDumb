@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:thinkdumb/constants/app_colors.dart';
 import 'package:thinkdumb/constants/app_constants.dart';
 import 'package:thinkdumb/i18n/translations.g.dart';
 import 'package:thinkdumb/ui/note_page.dart';
@@ -16,11 +17,14 @@ class ThinkDumbApp extends StatelessWidget {
   /// Creates the application.
   const ThinkDumbApp({this.home = const NotePage(), super.key});
 
-  /// Selects the platform density and follows the system brightness.
+  /// Selects the platform density, follows the system brightness and puts every screen on paper.
   @override
   Widget build(BuildContext context) {
-    final FPlatformThemeData palette = MediaQuery.platformBrightnessOf(context) == Brightness.dark ? FTheme.neutral.dark : FTheme.neutral.light;
-    final FThemeData theme = defaultTargetPlatform == TargetPlatform.linux ? palette.desktop : palette.touch;
+    final dark = MediaQuery.platformBrightnessOf(context) == Brightness.dark;
+    final FPlatformThemeData palette = dark ? FTheme.neutral.dark : FTheme.neutral.light;
+    final FThemeData theme = (defaultTargetPlatform == TargetPlatform.linux ? palette.desktop : palette.touch).copyWith(
+      scaffoldStyle: .delta(backgroundColor: dark ? AppColors.paperDark : AppColors.paperLight),
+    );
     return MaterialApp(
       title: AppConstants.name,
       debugShowCheckedModeBanner: false,

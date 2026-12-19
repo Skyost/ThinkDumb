@@ -6,14 +6,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
-import 'package:thinkdumb/constants/app_colors.dart';
 import 'package:thinkdumb/constants/app_dimensions.dart';
-import 'package:thinkdumb/constants/app_spacing.dart';
 import 'package:thinkdumb/i18n/translations.g.dart';
 import 'package:thinkdumb/note/note.dart';
 import 'package:thinkdumb/note/note_controller.dart';
 import 'package:thinkdumb/ui/note_controls.dart';
 import 'package:thinkdumb/ui/note_editor.dart';
+import 'package:thinkdumb/ui/recovery_view.dart';
 
 /// Only enters the editor after a successful read, including the first launch.
 class NotePage extends ConsumerWidget {
@@ -32,25 +31,9 @@ class NotePage extends ConsumerWidget {
         ),
         error: (_, _) => FScaffold(
           child: SafeArea(
-            child: Center(
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: AppSpacing.recoveryGap,
-                  children: [
-                    const Icon(FLucideIcons.fileWarning, size: AppDimensions.warningIcon),
-                    Semantics(
-                      liveRegion: true,
-                      child: Text(context.t.storage.openFailed, textAlign: TextAlign.center),
-                    ),
-                    FButton(
-                      mainAxisSize: MainAxisSize.min,
-                      onPress: () => ref.invalidate(noteProvider),
-                      child: Text(context.t.storage.retry),
-                    ),
-                  ],
-                ),
-              ),
+            child: RecoveryView(
+              message: context.t.storage.openFailed,
+              onRetry: () => ref.invalidate(noteProvider),
             ),
           ),
         ),
@@ -131,39 +114,35 @@ class _SessionState extends ConsumerState<_Session> {
 
   /// Prioritises writing space when the keyboard reduces the viewport.
   @override
-  Widget build(BuildContext context) {
-    final dark = context.theme.colors.brightness == Brightness.dark;
-    return CallbackShortcuts(
-      bindings: {
-        const SingleActivator(LogicalKeyboardKey.keyS, control: true): _flush,
-        // Fleather uses Tab for indentation. F6 moves to the format controls.
-        const SingleActivator(LogicalKeyboardKey.f6): () => FocusScope.of(context).nextFocus(),
-      },
-      child: FScaffold(
-        childPad: false,
-        scaffoldStyle: .delta(backgroundColor: dark ? AppColors.paperDark : AppColors.paperLight),
-        child: SafeArea(
-          child: LayoutBuilder(
-            builder: (context, constraints) => Column(
-              children: [
-                if (constraints.maxHeight >= AppDimensions.headerMinViewport)
-                  ConstrainedBox(
-                    constraints: BoxConstraints(maxHeight: constraints.maxHeight - AppDimensions.editorAndToolbarReserve),
-                    child: SingleChildScrollView(child: NoteHeader(controller: _controller)),
-                  ),
-                Expanded(
-                  child: NoteEditor(controller: _controller, editorKey: _editorKey),
+  Widget build(BuildContext context) => CallbackShortcuts(
+    bindings: {
+      const SingleActivator(LogicalKeyboardKey.keyS, control: true): _flush,
+      // Fleather uses Tab for indentation. F6 moves to the format controls.
+      const SingleActivator(LogicalKeyboardKey.f6): () => FocusScope.of(context).nextFocus(),
+    },
+    child: FScaffold(
+      childPad: false,
+      child: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) => Column(
+            children: [
+              if (constraints.maxHeight >= AppDimensions.headerMinViewport)
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: constraints.maxHeight - AppDimensions.editorAndToolbarReserve),
+                  child: SingleChildScrollView(child: NoteHeader(controller: _controller)),
                 ),
-                if (constraints.maxHeight >= AppDimensions.toolbarMinViewport)
-                  FormatToolbar(
-                    controller: _controller,
-                    onFormat: () => _editorKey.currentState?.requestKeyboard(),
-                  ),
-              ],
-            ),
+              Expanded(
+                child: NoteEditor(controller: _controller, editorKey: _editorKey),
+              ),
+              if (constraints.maxHeight >= AppDimensions.toolbarMinViewport)
+                FormatToolbar(
+                  controller: _controller,
+                  onFormat: () => _editorKey.currentState?.requestKeyboard(),
+                ),
+            ],
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
 }

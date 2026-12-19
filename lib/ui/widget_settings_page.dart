@@ -2,13 +2,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
-import 'package:thinkdumb/constants/app_colors.dart';
 import 'package:thinkdumb/constants/app_dimensions.dart';
 import 'package:thinkdumb/constants/app_spacing.dart';
 import 'package:thinkdumb/constants/app_typography.dart';
 import 'package:thinkdumb/i18n/translations.g.dart';
 import 'package:thinkdumb/platform/widget_settings.dart';
 import 'package:thinkdumb/ui/app_chrome.dart';
+import 'package:thinkdumb/ui/recovery_view.dart';
 import 'package:thinkdumb/ui/widget_paper_selector.dart';
 import 'package:thinkdumb/ui/widget_preview.dart';
 
@@ -20,7 +20,6 @@ class WidgetSettingsPage extends ConsumerWidget {
   /// Uses the editor's paper and header without opening the private document.
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final bool dark = context.theme.colors.brightness == Brightness.dark;
     final Translations strings = context.t;
     final Size screen = MediaQuery.sizeOf(context);
     final bool compact = screen.height < AppDimensions.compactHeight || screen.width < AppDimensions.compactWidth;
@@ -42,18 +41,14 @@ class WidgetSettingsPage extends ConsumerWidget {
       skipLoadingOnRefresh: false,
       data: (draft) => _SettingsForm(draft: draft, compact: compact),
       loading: () => Center(child: FCircularProgress(semanticsLabel: strings.homeWidget.settings)),
-      error: (_, _) => Column(
-        spacing: AppSpacing.settingsGap,
-        children: [
-          Text(strings.homeWidget.loadFailed),
-          FButton(onPress: () => ref.invalidate(widgetSettingsProvider), child: Text(strings.storage.retry)),
-        ],
+      error: (_, _) => RecoveryView(
+        message: strings.homeWidget.loadFailed,
+        onRetry: () => ref.invalidate(widgetSettingsProvider),
       ),
     );
     final Widget? actions = draft == null ? null : _Actions(draft: draft, compact: compact);
     return FScaffold(
       childPad: false,
-      scaffoldStyle: .delta(backgroundColor: dark ? AppColors.paperDark : AppColors.paperLight),
       child: SafeArea(
         child: Align(
           alignment: Alignment.topCenter,
@@ -265,7 +260,7 @@ class _Actions extends ConsumerWidget {
           if (draft.status == .failed)
             Semantics(
               liveRegion: true,
-              child: Text(strings.saveFailed, style: TextStyle(color: context.theme.colors.destructive)),
+              child: Text(strings.saveFailed, style: context.theme.typography.body.xs.copyWith(color: context.theme.colors.error)),
             ),
           AppToolbar(
             child: LayoutBuilder(
