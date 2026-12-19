@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher owns scrolling and touch handling for these read-only rows. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/note_text"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:includeFontPadding="false"
+    android:lineSpacingExtra="@dimen/widget_line_spacing"
+    android:paddingBottom="@dimen/widget_line_spacing"
+    android:textColor="@color/widget_ink"
+    android:textSize="@dimen/widget_body_size" />

@@ -214,9 +214,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Version 2.3.4+56'), findsOneWidget);
     expect(find.text('Règles de confidentialité'), findsOneWidget);
-    expect(find.textContaining('aperçu du widget'), findsOneWidget);
+    expect(find.textContaining('lire toute ta note'), findsOneWidget);
     expect(find.textContaining('Efface les données'), findsOneWidget);
     expect(find.textContaining('skyost.eu/#contact'), findsOneWidget);
+    await tester.ensureVisible(find.text('Licences'));
     await tester.tap(find.text('Licences'));
     await tester.pumpAndSettle();
     expect(find.text('a_dependency'), findsOneWidget);
@@ -261,7 +262,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Version unavailable'), findsOneWidget);
     expect(find.text('Privacy policy'), findsOneWidget);
-    expect(find.textContaining('widget preview'), findsNothing);
+    expect(find.textContaining('scroll through the entire note'), findsNothing);
     expect(find.textContaining('Android may'), findsNothing);
     tester.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);

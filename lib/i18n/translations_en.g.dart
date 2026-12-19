@@ -69,11 +69,11 @@ class Translations$about$en {
   /// en: 'Think Dumb saves your note on this device without encrypting it. The app doesn’t collect or share your data.'
   String get storage => 'Think Dumb saves your note on this device without encrypting it. The app doesn’t collect or share your data.';
 
-  /// en: 'Anyone who can see your home screen can read the widget preview.'
-  String get widget => 'Anyone who can see your home screen can read the widget preview.';
+  /// en: 'Anyone who can see your home screen can scroll through the entire note in the widget.'
+  String get widget => 'Anyone who can see your home screen can scroll through the entire note in the widget.';
 
-  /// en: 'Clear the app’s storage to delete the note and preview. Android may back them up or transfer them to another device, depending on your settings.'
-  String get androidStorage => 'Clear the app’s storage to delete the note and preview. Android may back them up or transfer them to another device, depending on your settings.';
+  /// en: 'Clear the app’s storage to delete the note and widget settings. Android may back them up or transfer them to another device, depending on your settings.'
+  String get androidStorage => 'Clear the app’s storage to delete the note and widget settings. Android may back them up or transfer them to another device, depending on your settings.';
 
   /// en: 'Contact Hugo Delaunay (Skyost) at skyost.eu/#contact.'
   String get contact => 'Contact Hugo Delaunay (Skyost) at skyost.eu/#contact.';
@@ -141,14 +141,104 @@ class Translations$homeWidget$en {
 
   // Translations
 
-  /// en: 'Tap the note to open Think Dumb.'
-  String get description => 'Tap the note to open Think Dumb.';
+  /// en: 'Scroll to read your note. Tap to edit it in Think Dumb.'
+  String get description => 'Scroll to read your note. Tap to edit it in Think Dumb.';
 
   /// en: 'Tap to write a note…'
   String get empty => 'Tap to write a note…';
 
+  /// en: 'Tap to open your note in Think Dumb.'
+  String get unavailable => 'Tap to open your note in Think Dumb.';
+
   /// en: 'Note saved, widget not updated'
   String get updateFailed => 'Note saved, widget not updated';
+
+  /// en: 'Widget settings'
+  String get settings => 'Widget settings';
+
+  /// en: 'Pick up the photos Call Sam after lunch'
+  String get sample => 'Pick up the photos\nCall Sam after lunch';
+
+  /// en: 'Show title and icon'
+  String get showTitle => 'Show title and icon';
+
+  /// en: 'Text size'
+  String get textSize => 'Text size';
+
+  /// en: 'Small'
+  String get small => 'Small';
+
+  /// en: 'Normal'
+  String get normal => 'Normal';
+
+  /// en: 'Large'
+  String get large => 'Large';
+
+  /// en: 'Theme'
+  String get theme => 'Theme';
+
+  /// en: 'System'
+  String get system => 'System';
+
+  /// en: 'Light'
+  String get light => 'Light';
+
+  /// en: 'Dark'
+  String get dark => 'Dark';
+
+  /// en: 'Background opacity'
+  String get opacity => 'Background opacity';
+
+  /// en: '$value%'
+  String percent({required Object value}) => '${value}%';
+
+  /// en: 'Save'
+  String get save => 'Save';
+
+  /// en: 'Cancel'
+  String get cancel => 'Cancel';
+
+  /// en: 'Couldn’t load the widget settings.'
+  String get loadFailed => 'Couldn’t load the widget settings.';
+
+  /// en: 'Couldn’t save the widget settings.'
+  String get saveFailed => 'Couldn’t save the widget settings.';
+
+  /// en: 'Previous page'
+  String get previous => 'Previous page';
+
+  /// en: 'Next page'
+  String get next => 'Next page';
+
+  /// en: '$number/$total'
+  String page({required Object number, required Object total}) => '${number}/${total}';
+
+  /// en: 'Reset settings'
+  String get reset => 'Reset settings';
+
+  /// en: 'Background color'
+  String get background => 'Background color';
+
+  /// en: 'Paper'
+  String get natural => 'Paper';
+
+  /// en: 'Honey'
+  String get honey => 'Honey';
+
+  /// en: 'Peach'
+  String get peach => 'Peach';
+
+  /// en: 'Rose'
+  String get rose => 'Rose';
+
+  /// en: 'Lavender'
+  String get lavender => 'Lavender';
+
+  /// en: 'Sky'
+  String get sky => 'Sky';
+
+  /// en: 'Mint'
+  String get mint => 'Mint';
 }
 
 // Path: storage

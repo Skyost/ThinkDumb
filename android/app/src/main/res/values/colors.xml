@@ -1,6 +1,7 @@
 <resources>
     <color name="note_accent">#FFD66B</color>
     <color name="note_ink">#392905</color>
-    <color name="widget_paper">#FCFBF8</color>
-    <color name="widget_ink">#201F1C</color>
+    <color name="widget_ink_light">#201F1C</color>
+    <color name="widget_ink_dark">#FAFAFA</color>
+    <color name="widget_ink">@color/widget_ink_light</color>
 </resources>

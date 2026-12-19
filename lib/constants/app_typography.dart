@@ -3,6 +3,22 @@ import 'package:forui/forui.dart';
 
 /// Text styles derived from the active ForUI theme on each platform.
 abstract final class AppTypography {
+  /// Scale breakpoints against the actual ForUI label size on Android, where
+  /// the text scaler can apply different factors to large and small fonts.
+  static double labelScale(BuildContext context) {
+    final double size = context.theme.typography.body.sm.fontSize!;
+    return MediaQuery.textScalerOf(context).scale(size) / size;
+  }
+
+  /// Labels introducing each group of appearance controls.
+  static TextStyle setting(FThemeData theme) => theme.typography.body.sm.copyWith(fontSize: 15, fontWeight: FontWeight.w600);
+
+  /// Secondary readouts beside the setting labels.
+  static TextStyle readout(FThemeData theme) => theme.typography.body.sm.copyWith(
+    color: theme.colors.mutedForeground,
+    fontFeatures: const [FontFeature.tabularFigures()],
+  );
+
   /// Shared by paragraphs, list items and the placeholder.
   static TextStyle editor(FThemeData theme) => theme.typography.body.sm.copyWith(
     color: theme.colors.foreground,

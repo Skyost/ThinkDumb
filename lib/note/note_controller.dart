@@ -12,7 +12,7 @@ import 'package:thinkdumb/platform/home_preview.dart';
 final noteStoreProvider = Provider<NoteStore>((_) => const NoteStore());
 
 /// The launcher is an optional secondary output, independent of persistence.
-final homePreviewProvider = Provider<Future<void> Function(Note)?>((_) => Platform.isAndroid ? publishHomePreview : null);
+final homePreviewProvider = Provider<Future<void> Function()?>((_) => Platform.isAndroid ? publishHomePreview : null);
 
 /// Disk and widget errors are distinct. Only a disk error risks losing edits.
 enum SaveState {
@@ -57,7 +57,7 @@ class NoteController extends AsyncNotifier<NoteState> {
   Future<NoteState> build() async {
     ref.onDispose(() => _timer?.cancel());
     final NoteStore store = ref.watch(noteStoreProvider);
-    final Future<void> Function(Note)? publish = ref.watch(homePreviewProvider);
+    final Future<void> Function()? publish = ref.watch(homePreviewProvider);
     _saved = await store.read();
     // Recover if the last process stopped between writing and publishing.
     final SaveState status = await _publish(_saved, publish);
@@ -79,7 +79,7 @@ class NoteController extends AsyncNotifier<NoteState> {
     _timer?.cancel();
     final Note snapshot = state.requireValue.note;
     final NoteStore store = ref.read(noteStoreProvider);
-    final Future<void> Function(Note)? publish = ref.read(homePreviewProvider);
+    final Future<void> Function()? publish = ref.read(homePreviewProvider);
     return _queue = _queue.then((_) async {
       final SaveState status;
       try {
@@ -105,10 +105,10 @@ class NoteController extends AsyncNotifier<NoteState> {
   }
 
   /// Updates a changed preview without turning a launcher error into a disk error.
-  Future<SaveState> _publish(Note snapshot, Future<void> Function(Note)? publish) async {
+  Future<SaveState> _publish(Note snapshot, Future<void> Function()? publish) async {
     if (publish != null && snapshot != _published) {
       try {
-        await publish(snapshot);
+        await publish();
         _published = snapshot;
       } catch (error) {
         _published = null;

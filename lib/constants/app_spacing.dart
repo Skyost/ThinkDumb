@@ -2,6 +2,42 @@ import 'package:flutter/widgets.dart';
 
 /// Insets and gaps in logical pixels, shared by touch and desktop layouts.
 abstract final class AppSpacing {
+  /// Outer gutter around widget configuration controls.
+  static const settings = EdgeInsets.fromLTRB(22, 18, 22, 14);
+
+  /// Preserve room for all seven swatches on compact screens.
+  static const compactSettings = EdgeInsets.fromLTRB(16, 12, 16, 8);
+
+  /// Keep the actions aligned to the same edge as the compact form.
+  static const compactSettingsActions = EdgeInsets.symmetric(horizontal: 8);
+
+  /// Vertical separation of widget settings.
+  static const settingsSection = 18.0;
+
+  /// Closer vertical rhythm when the available height is limited.
+  static const compactSection = 11.0;
+
+  /// Space between the controls in a single settings group.
+  static const settingsGap = 8.0;
+
+  /// Padding around each segmented control.
+  static const choiceInset = EdgeInsets.all(4);
+
+  /// Space between the icon and the option name.
+  static const choiceGap = 5.0;
+
+  /// Match the toolbar with the outer gutter of the form.
+  static const settingsActions = EdgeInsets.symmetric(horizontal: 14);
+
+  /// Surround the sample with enough wallpaper to show the transparency.
+  static const wallpaperInset = 20.0;
+
+  /// Slimmer landscape frame on small displays.
+  static const compactWallpaperInset = 14.0;
+
+  /// Inset of the widget text, matching Android dimensions.
+  static const widgetPadding = EdgeInsets.all(14);
+
   /// Margin between a modal and the smallest supported window.
   static const dialogMargin = EdgeInsets.all(16);
 

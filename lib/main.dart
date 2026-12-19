@@ -6,11 +6,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:thinkdumb/constants/app_constants.dart';
 import 'package:thinkdumb/i18n/translations.g.dart';
 import 'package:thinkdumb/ui/note_page.dart';
+import 'package:thinkdumb/ui/widget_settings_page.dart';
 
 /// Installs the ForUI theme, including the Material bridge used by Fleather.
 class ThinkDumbApp extends StatelessWidget {
+  /// The editor for normal launches, or the isolated launcher configuration page.
+  final Widget home;
+
   /// Creates the application.
-  const ThinkDumbApp({super.key});
+  const ThinkDumbApp({this.home = const NotePage(), super.key});
 
   /// Selects the platform density and follows the system brightness.
   @override
@@ -32,14 +36,21 @@ class ThinkDumbApp extends StatelessWidget {
         data: theme,
         child: FTooltipGroup(child: child!),
       ),
-      home: const NotePage(),
+      home: home,
     );
   }
 }
 
 /// Opens the one local note on the current platform.
-void main() {
+void main() => _start(const ThinkDumbApp());
+
+/// Android starts this entry point only when placing or reconfiguring a widget.
+@pragma('vm:entry-point')
+void widgetMain() => _start(const ThinkDumbApp(home: WidgetSettingsPage()));
+
+/// Gives both entry points independent Riverpod state and the same Slang locale.
+void _start(ThinkDumbApp app) {
   WidgetsFlutterBinding.ensureInitialized();
   LocaleSettings.useDeviceLocaleSync();
-  runApp(ProviderScope(child: TranslationProvider(child: const ThinkDumbApp())));
+  runApp(ProviderScope(child: TranslationProvider(child: app)));
 }

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:fleather/fleather.dart';
@@ -5,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:thinkdumb/note/note.dart';
 import 'package:thinkdumb/note/note_store.dart';
 
-/// Exercises disk recovery, atomic replacement and bounded previews.
+/// Exercises disk recovery, atomic replacement and long notes.
 void main() {
   late Directory directory;
   late NoteStore store;
@@ -63,9 +64,19 @@ void main() {
     expect(await store.read(), Note.empty());
   });
 
-  test('the widget preview is bounded independently of the note', () {
-    final note = Note.decode(r'[{"insert":"Title","attributes":{"b":true}},{"insert":"\nBody\n"}]');
-    expect(note.encode(limit: 5), '[{"insert":"Title","attributes":{"b":true}}]');
-    expect(note.encode(), contains('Body'));
+  test('the Android widget source keeps styled text beyond 2,048 characters', () async {
+    final note = Note.decode(
+      jsonEncode([
+        {'insert': '🌻' * 2048},
+        {
+          'insert': 'Last line',
+          'attributes': {'b': true},
+        },
+        {'insert': '\n'},
+      ]),
+    );
+    await store.write(note);
+    expect(await store.read(), note);
+    expect(await File.fromUri(directory.uri.resolve('note.json')).readAsString(), note.encode());
   });
 }

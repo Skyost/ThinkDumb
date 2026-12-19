@@ -6,7 +6,7 @@ Highlight a meeting time, cross out a change of plans or tick off items as you p
 
 Read your note from the home screen
 
-Choose Think Dumb from the widget picker on your home screen. Resize it to show more of your note. Tap anywhere on the preview to open the editor, including when you want to tick a box. Anyone who can see your home screen can read the preview.
+Add the Think Dumb widget to your home screen. Choose the background color and opacity, theme and text size. You can also hide the title and icon. Scroll through your note and tap to open the editor when you want to make a change or tick a box. Anyone with access to your home screen can read the entire note.
 
 Write offline
 

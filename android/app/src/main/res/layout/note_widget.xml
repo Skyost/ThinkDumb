@@ -1,42 +1,103 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/note_widget"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/widget_background"
-    android:orientation="vertical"
-    android:padding="@dimen/widget_padding">
+    android:layout_height="match_parent">
+
+    <!-- Only the paper fades. Text and the optional header stay opaque. -->
+    <ImageView
+        android:id="@+id/widget_paper"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_background" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-        <ImageView
-            android:layout_width="@dimen/widget_icon_size"
-            android:layout_height="@dimen/widget_icon_size"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ic_note" />
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/widget_gap"
-            android:ellipsize="end"
-            android:fontFamily="sans-serif-medium"
-            android:maxLines="1"
-            android:text="@string/app_name"
-            android:textColor="@color/widget_ink"
-            android:textSize="@dimen/widget_title_size" />
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/note_text"
-        android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="@dimen/widget_gap"
-        android:lineSpacingExtra="@dimen/widget_line_spacing"
-        android:hint="@string/widget_empty"
-        android:textColorHint="@color/widget_ink"
-        android:textColor="@color/widget_ink"
-        android:textSize="@dimen/widget_body_size" />
-</LinearLayout>
+        android:orientation="vertical"
+        android:padding="@dimen/widget_padding">
+
+        <LinearLayout
+            android:id="@+id/widget_top"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/widget_gap"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <LinearLayout
+                android:id="@+id/widget_header"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <ImageView
+                    android:layout_width="@dimen/widget_icon_size"
+                    android:layout_height="@dimen/widget_icon_size"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_note" />
+                <TextView
+                    android:id="@+id/widget_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/widget_gap"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                    android:text="@string/app_name"
+                    android:textColor="@color/widget_ink"
+                    android:textSize="@dimen/widget_title_size" />
+            </LinearLayout>
+
+            <!-- Only documents too large for one launcher update need page controls. -->
+            <LinearLayout
+                android:id="@+id/widget_pages"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+                <ImageButton
+                    android:id="@+id/widget_previous"
+                    android:layout_width="@dimen/widget_page_button"
+                    android:layout_height="@dimen/widget_page_button"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/widget_previous"
+                    android:src="@drawable/widget_previous" />
+                <TextView
+                    android:id="@+id/widget_page"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textSize="@dimen/widget_page_size" />
+                <ImageButton
+                    android:id="@+id/widget_next"
+                    android:layout_width="@dimen/widget_page_button"
+                    android:layout_height="@dimen/widget_page_button"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/widget_next"
+                    android:src="@drawable/widget_next" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- A short note leaves the rest of the tappable root exposed. -->
+        <ListView
+            android:id="@+id/note_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@null"
+            android:fadeScrollbars="false"
+            android:scrollbars="vertical" />
+        <TextView
+            android:id="@+id/note_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/widget_empty"
+            android:textColor="@color/widget_ink"
+            android:textSize="@dimen/widget_body_size" />
+    </LinearLayout>
+</FrameLayout>

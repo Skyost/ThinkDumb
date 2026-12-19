@@ -6,7 +6,7 @@ Surligne l’heure d’un rendez-vous, barre ce qui a changé ou coche les affai
 
 Garde ta note sous les yeux
 
-Sur ton écran d’accueil, ouvre la liste des widgets et ajoute Think Dumb. Redimensionne le widget pour afficher davantage de texte. Touche l’aperçu pour ouvrir l’éditeur et modifier la note ou cocher une case. Toute personne qui voit ton écran d’accueil peut lire l’aperçu.
+Ajoute le widget Think Dumb à ton écran d’accueil. Choisis la couleur et l’opacité du fond, le thème et la taille du texte. Tu peux aussi masquer le titre et l’icône. Fais défiler ta note pour la lire et touche-la pour la modifier dans l’application. Toute personne qui a accès à ton écran d’accueil peut lire la note en entier.
 
 Écris hors connexion
 

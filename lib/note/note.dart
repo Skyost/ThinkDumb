@@ -36,8 +36,8 @@ final class Note {
   /// Creates a mutable working copy owned and disposed by the editor.
   ParchmentDocument createDocument() => ParchmentDocument.fromDelta(Delta.from(_content));
 
-  /// Encodes all formatting, optionally bounding the preview for Android.
-  String encode({int? limit}) => jsonEncode(limit == null ? _content : _content.slice(0, limit));
+  /// Encodes the entire note, including block and inline formatting.
+  String encode() => jsonEncode(_content);
 
   /// Compares the stored text and attributes independently of selection.
   @override

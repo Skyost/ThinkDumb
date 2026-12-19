@@ -11,7 +11,4 @@ abstract final class AppConstants {
 
   /// Fleather's undo grouping interval, independent of [autosaveDelay].
   static const historyBatchDelay = Duration(milliseconds: 500);
-
-  /// Maximum number of UTF-16 code units sent to the Android launcher.
-  static const previewLimit = 2048;
 }

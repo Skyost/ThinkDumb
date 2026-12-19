@@ -10,12 +10,11 @@ import 'package:thinkdumb/constants/app_colors.dart';
 import 'package:thinkdumb/constants/app_constants.dart';
 import 'package:thinkdumb/constants/app_dimensions.dart';
 import 'package:thinkdumb/constants/app_spacing.dart';
-import 'package:thinkdumb/constants/app_typography.dart';
 import 'package:thinkdumb/i18n/translations.g.dart';
 import 'package:thinkdumb/note/note_controller.dart';
 import 'package:thinkdumb/platform/window_pin.dart';
 import 'package:thinkdumb/ui/about_dialog.dart';
-import 'package:thinkdumb/ui/note_logo.dart';
+import 'package:thinkdumb/ui/app_chrome.dart';
 
 /// Actions currently available in the editing session.
 typedef _History = ({bool undo, bool redo});
@@ -68,106 +67,55 @@ class NoteHeader extends ConsumerWidget {
       SaveState.previewFailed => strings.homeWidget.updateFailed,
       _ => null,
     };
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: theme.colors.border)),
-      ),
-      child: Padding(
-        padding: AppSpacing.header,
-        child: Column(
-          children: [
-            OverflowBar(
+    return AppHeader(
+      // Reserve enough width for both captions so actions do not shift on save.
+      caption: state == SaveState.pending || state == SaveState.saved
+          ? IndexedStack(
+              index: state == SaveState.pending ? 0 : 1,
+              children: [
+                Text(context.t.storage.saving),
+                Text(context.t.storage.saved),
+              ],
+            )
+          : null,
+      actions: [
+        AppTool(
+          label: strings.editor.undo,
+          icon: FLucideIcons.undo2,
+          onPress: (history?.undo ?? false) ? controller.undo : null,
+        ),
+        AppTool(
+          label: strings.editor.redo,
+          icon: FLucideIcons.redo2,
+          onPress: (history?.redo ?? false) ? controller.redo : null,
+        ),
+        AppTool(
+          label: strings.about.title(app: AppConstants.name),
+          icon: FLucideIcons.info,
+          onPress: () => showAppAbout(context),
+        ),
+        if (defaultTargetPlatform == TargetPlatform.linux) const _PinButton(),
+      ],
+      message: error == null
+          ? null
+          : OverflowBar(
               alignment: MainAxisAlignment.spaceBetween,
               overflowAlignment: OverflowBarAlignment.end,
+              spacing: AppSpacing.retryGap,
+              overflowSpacing: AppSpacing.retryLineGap,
               children: [
-                _Identity(status: state),
-                Row(
+                Semantics(
+                  liveRegion: true,
+                  child: Text(error, style: theme.typography.body.xs.copyWith(color: theme.colors.error)),
+                ),
+                FButton(
+                  variant: .outline,
                   mainAxisSize: MainAxisSize.min,
-                  children: [
-                    _Tool(
-                      label: strings.editor.undo,
-                      icon: FLucideIcons.undo2,
-                      onPress: (history?.undo ?? false) ? controller.undo : null,
-                    ),
-                    _Tool(
-                      label: strings.editor.redo,
-                      icon: FLucideIcons.redo2,
-                      onPress: (history?.redo ?? false) ? controller.redo : null,
-                    ),
-                    _Tool(
-                      label: strings.about.title(app: AppConstants.name),
-                      icon: FLucideIcons.info,
-                      onPress: () => showAppAbout(context),
-                    ),
-                    if (defaultTargetPlatform == TargetPlatform.linux) const _PinButton(),
-                  ],
+                  onPress: ref.read(noteProvider.notifier).flush,
+                  child: Text(strings.storage.retry),
                 ),
               ],
             ),
-            if (error != null)
-              OverflowBar(
-                alignment: MainAxisAlignment.spaceBetween,
-                overflowAlignment: OverflowBarAlignment.end,
-                spacing: AppSpacing.retryGap,
-                overflowSpacing: AppSpacing.retryLineGap,
-                children: [
-                  Semantics(
-                    liveRegion: true,
-                    child: Text(error, style: theme.typography.body.xs.copyWith(color: theme.colors.error)),
-                  ),
-                  FButton(
-                    variant: .outline,
-                    mainAxisSize: MainAxisSize.min,
-                    onPress: ref.read(noteProvider.notifier).flush,
-                    child: Text(strings.storage.retry),
-                  ),
-                ],
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Stable header area for the app name and save status.
-class _Identity extends StatelessWidget {
-  /// Indicates which local save caption to display.
-  final SaveState status;
-
-  /// Creates the identity block for the latest save state.
-  const _Identity({required this.status});
-
-  /// Reserves enough space for either caption to avoid shifting the buttons.
-  @override
-  Widget build(BuildContext context) {
-    final FThemeData theme = context.theme;
-    final TextStyle caption = AppTypography.caption(theme);
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const NoteLogo(),
-        const SizedBox(width: AppSpacing.logoGap),
-        Flexible(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                AppConstants.name,
-                style: AppTypography.title(theme),
-              ),
-              if (status == SaveState.pending || status == SaveState.saved)
-                IndexedStack(
-                  index: status == SaveState.pending ? 0 : 1,
-                  children: [
-                    Text(context.t.storage.saving, style: caption),
-                    Text(context.t.storage.saved, style: caption),
-                  ],
-                ),
-            ],
-          ),
-        ),
-      ],
     );
   }
 }
@@ -181,7 +129,7 @@ class _PinButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final bool pinned = ref.watch(windowPinProvider);
-    return _Tool(
+    return AppTool(
       label: pinned ? context.t.window.unpin : context.t.window.pin,
       icon: pinned ? FLucideIcons.pinOff : FLucideIcons.pin,
       selected: pinned,
@@ -208,93 +156,49 @@ class FormatToolbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final FColors colors = context.theme.colors;
-    return Padding(
-      padding: AppSpacing.toolbarMargin,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: colors.card,
-          border: Border.all(color: colors.border),
-          borderRadius: AppDimensions.toolbarRadius,
-          boxShadow: AppDimensions.toolbarShadows,
-        ),
-        child: Padding(
-          padding: AppSpacing.toolbarPadding,
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: ListenableBuilder(
-              listenable: controller,
-              builder: (context, _) {
-                final ParchmentStyle style = controller.getSelectionStyle();
+    return AppToolbar(
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: ListenableBuilder(
+          listenable: controller,
+          builder: (context, _) {
+            final ParchmentStyle style = controller.getSelectionStyle();
 
-                /// Toggle a single attribute while preserving unrelated styles.
-                Widget toggle(String label, IconData icon, ParchmentAttribute attribute) {
-                  final bool active = style.containsSame(attribute);
-                  return _Tool(
-                    label: label,
-                    icon: icon,
-                    selected: active,
-                    onPress: () {
-                      controller.formatSelection(active ? attribute.unset : attribute);
-                      onFormat();
-                    },
-                  );
-                }
+            /// Toggle a single attribute while preserving unrelated styles.
+            Widget toggle(String label, IconData icon, ParchmentAttribute attribute) {
+              final bool active = style.containsSame(attribute);
+              return AppTool(
+                label: label,
+                icon: icon,
+                selected: active,
+                onPress: () {
+                  controller.formatSelection(active ? attribute.unset : attribute);
+                  onFormat();
+                },
+              );
+            }
 
-                return Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    toggle(context.t.editor.bold, FLucideIcons.bold, ParchmentAttribute.bold),
-                    toggle(context.t.editor.italic, FLucideIcons.italic, ParchmentAttribute.italic),
-                    toggle(context.t.editor.strike, FLucideIcons.strikethrough, ParchmentAttribute.strikethrough),
-                    toggle(context.t.editor.highlight, FLucideIcons.highlighter, _highlight),
-                    SizedBox(
-                      height: AppDimensions.dividerHeight,
-                      child: FDivider(
-                        axis: Axis.vertical,
-                        style: .delta(color: colors.border, padding: const .value(AppSpacing.divider)),
-                      ),
-                    ),
-                    toggle(context.t.editor.bullets, FLucideIcons.list, ParchmentAttribute.ul),
-                    toggle(context.t.editor.checklist, FLucideIcons.listTodo, ParchmentAttribute.cl),
-                  ],
-                );
-              },
-            ),
-          ),
+            return Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                toggle(context.t.editor.bold, FLucideIcons.bold, ParchmentAttribute.bold),
+                toggle(context.t.editor.italic, FLucideIcons.italic, ParchmentAttribute.italic),
+                toggle(context.t.editor.strike, FLucideIcons.strikethrough, ParchmentAttribute.strikethrough),
+                toggle(context.t.editor.highlight, FLucideIcons.highlighter, _highlight),
+                SizedBox(
+                  height: AppDimensions.dividerHeight,
+                  child: FDivider(
+                    axis: Axis.vertical,
+                    style: .delta(color: colors.border, padding: const .value(AppSpacing.divider)),
+                  ),
+                ),
+                toggle(context.t.editor.bullets, FLucideIcons.list, ParchmentAttribute.ul),
+                toggle(context.t.editor.checklist, FLucideIcons.listTodo, ParchmentAttribute.cl),
+              ],
+            );
+          },
         ),
       ),
     );
   }
-}
-
-/// One accessible action shared by the header and formatting toolbar.
-class _Tool extends StatelessWidget {
-  /// Localised text for the tooltip and assistive technologies.
-  final String label;
-
-  /// Lucide symbol identifying the action.
-  final IconData icon;
-
-  /// A null callback disables the action.
-  final VoidCallback? onPress;
-
-  /// Whether this action is currently toggled on.
-  final bool selected;
-
-  /// Creates an icon button with an optional selected state.
-  const _Tool({required this.label, required this.icon, required this.onPress, this.selected = false});
-
-  /// Uses the platform button density while preserving the icon size.
-  @override
-  Widget build(BuildContext context) => FTooltip(
-    tipBuilder: (context, _) => Text(label),
-    child: FButton.icon(
-      variant: selected ? .primary : .ghost,
-      size: defaultTargetPlatform == TargetPlatform.linux ? .lg : .md,
-      semanticsLabel: label,
-      selected: selected,
-      onPress: onPress,
-      child: Icon(icon, size: AppDimensions.actionIcon),
-    ),
-  );
 }

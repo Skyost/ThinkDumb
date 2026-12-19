@@ -49,11 +49,11 @@ void main() {
     container = ProviderContainer.test(
       overrides: [
         noteStoreProvider.overrideWithValue(store),
-        homePreviewProvider.overrideWithValue((note) async {
+        homePreviewProvider.overrideWithValue(() async {
           if (previewFails) {
             throw StateError('Widget unavailable');
           }
-          previews.add(note);
+          previews.add(store.writes.lastOrNull ?? Note.empty());
         }),
       ],
     );

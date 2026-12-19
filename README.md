@@ -31,7 +31,11 @@ The app opens straight to your note. Highlight a departure time, check off a sho
 
 ## Keep your note in sight
 
-**On Android**, choose Think Dumb from your launcher’s widget picker. Resize the widget to fit your home screen. Tap anywhere on the preview, including a checkbox, to open the editor. The widget is read-only, and anyone who can see your home screen can read it.
+**On Android**, add Think Dumb from your launcher's widget picker. Swipe vertically to read the saved note. For exceptionally long notes, use the arrows to switch between scrollable pages. Tap the text or a checkbox to open the editor. The widget is read-only, and anyone who can see your home screen can scroll through the note.
+
+Each widget has its own appearance. Choose one of seven paper colours, adjust the background opacity, change the text size or hide the title and icon. Each colour has a light and a dark shade. Pick one or let the widget follow your system theme.
+
+To change the appearance later, long-press the widget and choose the settings option. If your launcher doesn't offer it, remove the widget and add it again. Your note stays in the app. You can preview changes and reset the controls to their defaults before choosing **Save**.
 
 **On Linux**, click the pin to keep the window above other apps for the current session. Launching Think Dumb again brings the same window forward. Some Wayland compositors may ignore the pin request.
 
@@ -57,7 +61,7 @@ The editor saves after 500 ms without a change. It also requests a save when the
 
 - The app writes each revision in order. It flushes a temporary file before renaming it over the previous copy.
 - If a save fails, keep the editor open and choose **Retry**. The draft stays in memory. If the file cannot be read at startup, Think Dumb leaves it untouched.
-- The Android widget receives up to 2,048 UTF-16 code units from the last saved note. A preview update can fail independently of a successful save. Reopening the app refreshes the preview.
+- The Android widget reads the same saved file and displays the formatted text in a scrollable list. A widget refresh can fail independently of a successful save. Reopening the app requests another refresh.
 
 </details>
 
@@ -98,7 +102,7 @@ flutter analyze
 flutter test
 ```
 
-The native strings let the launcher show a localized widget even while Flutter is stopped.
+The native strings let the launcher show a localized widget even while Flutter is stopped. The same command generates Android day and night resources from the [widget paper colours](lib/constants/widget_paper.dart). Keep the colour names stable across releases because Android saves them in widget preferences.
 
 ### Screenshots
 

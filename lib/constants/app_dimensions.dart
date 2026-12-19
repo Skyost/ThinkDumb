@@ -3,6 +3,51 @@ import 'package:thinkdumb/constants/app_colors.dart';
 
 /// Component geometry and viewport limits in logical pixels.
 abstract final class AppDimensions {
+  /// Keeps widget configuration readable in landscape.
+  static const settingsConstraints = BoxConstraints(maxWidth: 480);
+
+  /// Native widget corner radius, in logical pixels.
+  static const widgetCorner = 22.0;
+
+  /// Radius of the preview matching the native launcher widget.
+  static const widgetRadius = BorderRadius.all(Radius.circular(widgetCorner));
+
+  /// Touch area for each background colour.
+  static const swatchTarget = 44.0;
+
+  /// Slightly smaller touch area for narrow phones.
+  static const compactSwatchTarget = 40.0;
+
+  /// Diameter of the selected colour's outer ring.
+  static const swatchRing = 40.0;
+
+  /// Stroke outlining the selected paper.
+  static const swatchStroke = 2.0;
+
+  /// Diameter of the painted sample inside each touch area.
+  static const swatchSize = 32.0;
+
+  /// Theme symbols inside the segmented buttons.
+  static const settingIcon = 16.0;
+
+  /// Leave room for both actions and their labels at larger text scales.
+  static const actionsMinWidth = 272.0;
+
+  /// Narrow layouts need smaller gutters to accommodate the colour row.
+  static const compactWidth = 352.0;
+
+  /// Shorter phones use closer spacing to keep the preview in sight.
+  static const compactHeight = 800.0;
+
+  /// Allow the action bar to scroll too on very short or heavily scaled displays.
+  static const settingsMinHeight = 380.0;
+
+  /// Reserves the largest standard header and body so the controls do not jump.
+  static const widgetPreview = BoxConstraints(minHeight: 120);
+
+  /// Square dimensions of the preview icon.
+  static const widgetIcon = 24.0;
+
   /// Keeps the About dialog compact on wide desktop windows.
   static const aboutConstraints = BoxConstraints(maxWidth: 380);
 

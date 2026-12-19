@@ -1,4 +1,3 @@
 <resources>
-    <color name="widget_paper">#212120</color>
-    <color name="widget_ink">#FAFAFA</color>
+    <color name="widget_ink">@color/widget_ink_dark</color>
 </resources>

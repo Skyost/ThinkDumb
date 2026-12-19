@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A new layout identity resets the launcher's ListView on page changes. -->
+    <item type="layout" name="note_widget_alternate">@layout/note_widget</item>
+</resources>

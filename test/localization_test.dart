@@ -25,6 +25,10 @@ void main() {
       final file = File('android/app/src/main/res/$values/widget_strings.xml');
       final String xml = file.readAsStringSync();
       final Translations$homeWidget$en strings = locale.buildSync().homeWidget;
+      expect(xml, contains('name="widget_next">${strings.next}</string>'));
+      expect(xml, contains('name="widget_previous">${strings.previous}</string>'));
+      expect(xml, contains('name="widget_page">${strings.page(number: r'%1$d', total: r'%2$d')}</string>'));
+      expect(xml, contains('name="widget_unavailable">${strings.unavailable}</string>'));
       expect(xml, contains('name="widget_empty">${strings.empty}</string>'));
       expect(xml, contains('name="widget_description">${strings.description}</string>'));
     }

@@ -51,6 +51,11 @@ kotlin {
     }
 }
 
+dependencies {
+    // Serve scrollable RemoteViews on Android versions before native collection support.
+    implementation("androidx.core:core-remoteviews:1.1.0")
+}
+
 flutter {
     source = "../.."
 }

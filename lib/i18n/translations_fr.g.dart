@@ -66,9 +66,10 @@ class _Translations$about$fr implements Translations$about$en {
   @override
   String get storage => 'Think Dumb garde ta note en clair sur cet appareil, sans collecte ni partage de données.';
   @override
-  String get widget => 'L’aperçu du widget est visible sur ton écran d’accueil.';
+  String get widget => 'Le widget permet de lire toute ta note sur l’écran d’accueil.';
   @override
-  String get androidStorage => 'Efface les données de l’appli pour supprimer la note et son aperçu. Android peut les sauvegarder ou les transférer selon tes réglages.';
+  String get androidStorage =>
+      'Efface les données de l’appli pour supprimer la note et les réglages des widgets. Selon tes préférences, Android peut sauvegarder ces données ou les transférer sur un autre appareil.';
   @override
   String get contact => 'Contacter Hugo Delaunay (Skyost) sur skyost.eu/#contact';
   @override
@@ -120,11 +121,71 @@ class _Translations$homeWidget$fr implements Translations$homeWidget$en {
 
   // Translations
   @override
-  String get description => 'Touche le pense-bête pour ouvrir Think Dumb.';
+  String get description => 'Fais défiler ta note et touche-la pour la modifier dans Think Dumb.';
   @override
   String get empty => 'Touche ici pour écrire une note…';
   @override
+  String get unavailable => 'Touche ici pour ouvrir ta note dans Think Dumb.';
+  @override
   String get updateFailed => 'Note enregistrée, widget non actualisé';
+  @override
+  String get settings => 'Réglages du widget';
+  @override
+  String get sample => 'Récupérer les photos\nAppeler Sam à midi';
+  @override
+  String get showTitle => 'Afficher le titre et l’icône';
+  @override
+  String get textSize => 'Taille du texte';
+  @override
+  String get small => 'Petite';
+  @override
+  String get normal => 'Normale';
+  @override
+  String get large => 'Grande';
+  @override
+  String get theme => 'Thème';
+  @override
+  String get system => 'Système';
+  @override
+  String get light => 'Clair';
+  @override
+  String get dark => 'Sombre';
+  @override
+  String get opacity => 'Opacité du fond';
+  @override
+  String percent({required Object value}) => '${value} %';
+  @override
+  String get save => 'Enregistrer';
+  @override
+  String get cancel => 'Annuler';
+  @override
+  String get loadFailed => 'Impossible de charger les réglages du widget.';
+  @override
+  String get saveFailed => 'Impossible d’enregistrer les réglages du widget.';
+  @override
+  String get previous => 'Page précédente';
+  @override
+  String get next => 'Page suivante';
+  @override
+  String page({required Object number, required Object total}) => '${number}/${total}';
+  @override
+  String get reset => 'Réinitialiser les réglages';
+  @override
+  String get background => 'Couleur du fond';
+  @override
+  String get natural => 'Papier';
+  @override
+  String get honey => 'Miel';
+  @override
+  String get peach => 'Pêche';
+  @override
+  String get rose => 'Rose';
+  @override
+  String get lavender => 'Lavande';
+  @override
+  String get sky => 'Ciel';
+  @override
+  String get mint => 'Menthe';
 }
 
 // Path: storage
