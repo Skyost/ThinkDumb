@@ -1,5 +1,17 @@
 # 📰 Think Dumb changelog
 
+## v0.1.2
+Released on December 19, 2026.
+
+* **FEAT**: Make Android home screen widgets scrollable and customizable. ([#7a8f97a](https://github.com/Skyost/ThinkDumb/commit/7a8f97a))
+* **FEAT**: Open web and mail links from the note. ([#1a57c4a](https://github.com/Skyost/ThinkDumb/commit/1a57c4a))
+* **FIX**: Let users quit when the note cannot be saved. ([#61dbfda](https://github.com/Skyost/ThinkDumb/commit/61dbfda))
+* **FIX**: Match the license browser to the rest of the app. ([#b5c8d74](https://github.com/Skyost/ThinkDumb/commit/b5c8d74))
+* **FIX**: Show numbered lists, headings, quotes and indentation. ([#2260b17](https://github.com/Skyost/ThinkDumb/commit/2260b17))
+* **FIX**: Use the same paper and recovery screen everywhere. ([#bfd4a34](https://github.com/Skyost/ThinkDumb/commit/bfd4a34))
+* **CHORE**: Switch Think Dumb to GNU GPL v3 only. ([#c587a60](https://github.com/Skyost/ThinkDumb/commit/c587a60))
+* **REFACTOR**: Simplify the privacy notice and contact details. ([#936cd85](https://github.com/Skyost/ThinkDumb/commit/936cd85))
+
 ## v0.1.1
 Released on December 13, 2026.
 
