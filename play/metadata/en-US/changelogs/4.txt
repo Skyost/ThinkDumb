@@ -1,0 +1,5 @@
+📝 WHAT'S NEW IN THINK DUMB ?
+• Scroll through your entire note right on your home screen.
+• Choose a background color, adjust the opacity and text size, or hide the title and icon on each widget.
+• The widget now shows headings, numbered lists, quotes and indentation.
+• Open web and email links directly from your note.
