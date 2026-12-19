@@ -214,7 +214,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Version 2.3.4+56'), findsOneWidget);
     expect(find.textContaining('sans collecte ni partage de données'), findsOneWidget);
-    expect(find.textContaining('lire toute ta note'), findsOneWidget);
+    expect(find.textContaining('peut lire toute ta note'), findsOneWidget);
     expect(find.textContaining('Efface les données'), findsOneWidget);
     expect(find.textContaining('skyost.eu/#contact'), findsOneWidget);
     await tester.ensureVisible(find.text('Licences'));

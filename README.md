@@ -177,6 +177,6 @@ The Android job creates a temporary keystore, sets `ANDROID_RELEASE_STORE_FILE`,
 
 ## License
 
-Copyright © 2027 Hugo DELAUNAY “Skyost”
+Copyright © 2026 Hugo DELAUNAY “Skyost”
 
 Think Dumb is free software. You can redistribute it and modify it under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). Think Dumb comes without warranty to the extent permitted by law.

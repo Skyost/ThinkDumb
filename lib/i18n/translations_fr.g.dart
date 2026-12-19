@@ -64,12 +64,12 @@ class _Translations$about$fr implements Translations$about$en {
   @override
   String get storage => 'Think Dumb garde ta note en clair sur cet appareil, sans collecte ni partage de données.';
   @override
-  String get widget => 'Le widget permet de lire toute ta note sur l’écran d’accueil.';
+  String get widget => 'Toute personne qui voit ton écran d’accueil peut lire toute ta note dans le widget.';
   @override
   String get androidStorage =>
       'Efface les données de l’appli pour supprimer la note et les réglages des widgets. Selon tes préférences, Android peut sauvegarder ces données ou les transférer sur un autre appareil.';
   @override
-  String get contact => 'Contacter Skyost sur skyost.eu/#contact';
+  String get contact => 'Contacter Skyost sur skyost.eu/#contact.';
   @override
   String get licenses => 'Licences';
   @override
