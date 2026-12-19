@@ -78,6 +78,15 @@ class Translations$about$en {
   /// en: 'Licenses'
   String get licenses => 'Licenses';
 
+  /// en: 'Application license'
+  String get appLicense => 'Application license';
+
+  /// en: 'Third-party components'
+  String get thirdParty => 'Third-party components';
+
+  /// en: '$count notices'
+  String multipleNotices({required Object count}) => '${count} notices';
+
   /// en: 'Couldn’t load the licenses.'
   String get licenseError => 'Couldn’t load the licenses.';
 

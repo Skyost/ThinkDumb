@@ -73,6 +73,12 @@ class _Translations$about$fr implements Translations$about$en {
   @override
   String get licenses => 'Licences';
   @override
+  String get appLicense => 'Licence de l’application';
+  @override
+  String get thirdParty => 'Composants tiers';
+  @override
+  String multipleNotices({required Object count}) => '${count} mentions';
+  @override
   String get licenseError => 'Impossible de charger les licences.';
   @override
   String get otherNotices => 'Autres mentions';

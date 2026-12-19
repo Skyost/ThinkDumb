@@ -10,8 +10,11 @@ abstract final class AppTypography {
     return MediaQuery.textScalerOf(context).scale(size) / size;
   }
 
-  /// Labels introducing each group of appearance controls.
+  /// Labels introducing groups of controls or related packages.
   static TextStyle setting(FThemeData theme) => theme.typography.body.sm.copyWith(fontSize: 15, fontWeight: FontWeight.w600);
+
+  /// Long-form notices share the editor's line spacing.
+  static TextStyle license(FThemeData theme) => editor(theme).copyWith(fontSize: 16);
 
   /// Secondary readouts beside the setting labels.
   static TextStyle readout(FThemeData theme) => theme.typography.body.sm.copyWith(

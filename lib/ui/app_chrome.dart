@@ -7,9 +7,15 @@ import 'package:thinkdumb/constants/app_spacing.dart';
 import 'package:thinkdumb/constants/app_typography.dart';
 import 'package:thinkdumb/ui/note_logo.dart';
 
-/// Shared header for the editor and home screen widget configuration.
+/// Shared header for the editor, widget configuration and license browser.
 class AppHeader extends StatelessWidget {
-  /// Screen name or save status, shown below the application name.
+  /// Product name on top-level screens or the current page on nested routes.
+  final Widget title;
+
+  /// Navigation control for pages opened over another screen.
+  final Widget? leading;
+
+  /// Screen name or save status, shown below the title.
   final Widget? caption;
 
   /// Actions aligned to the trailing edge, wrapping on narrow screens.
@@ -19,7 +25,7 @@ class AppHeader extends StatelessWidget {
   final Widget? message;
 
   /// Builds the app identity and the current screen's actions.
-  const AppHeader({required this.actions, this.caption, this.message, super.key});
+  const AppHeader({this.title = const Text(AppConstants.name), this.leading, this.actions = const [], this.caption, this.message, super.key});
 
   /// Keeps the title readable when the actions need their own line.
   @override
@@ -41,19 +47,20 @@ class AppHeader extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   spacing: AppSpacing.logoGap,
                   children: [
+                    ?leading,
                     const NoteLogo(),
                     Flexible(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(AppConstants.name, style: AppTypography.title(theme)),
+                          DefaultTextStyle(style: AppTypography.title(theme), child: title),
                           if (caption case final caption?) DefaultTextStyle(style: AppTypography.caption(theme), child: caption),
                         ],
                       ),
                     ),
                   ],
                 ),
-                Row(mainAxisSize: MainAxisSize.min, children: actions),
+                if (actions.isNotEmpty) Row(mainAxisSize: MainAxisSize.min, children: actions),
               ],
             ),
             ?message,

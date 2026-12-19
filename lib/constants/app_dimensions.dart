@@ -51,6 +51,15 @@ abstract final class AppDimensions {
   /// Keeps dialogs compact on wide desktop windows.
   static const dialogConstraints = BoxConstraints(maxWidth: 380);
 
+  /// Caps long lines of license text at a comfortable reading width.
+  static const licenseConstraints = BoxConstraints(maxWidth: 620);
+
+  /// Inset for each level of indentation in a bundled license.
+  static const licenseIndent = 14.0;
+
+  /// Prevents source indentation from squeezing text on narrow phones.
+  static const licenseMaxIndent = 3;
+
   /// Size of the shield next to the privacy heading.
   static const double privacyIcon = 16;
 

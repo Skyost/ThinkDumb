@@ -50,8 +50,20 @@ abstract final class AppSpacing {
   /// Separation between related lines and neighbouring dialog buttons.
   static const double dialogGap = 8;
 
-  /// Separation between the license browser and the window edges.
-  static const licenses = EdgeInsets.fromLTRB(16, 0, 16, 16);
+  /// Align license text with the editor and leave room below the last paragraph.
+  static const licenses = EdgeInsets.fromLTRB(22, 18, 22, 24);
+
+  /// Distinguish the app license from bundled dependencies.
+  static const licenseSection = EdgeInsets.only(top: 24, bottom: 8);
+
+  /// Vertical breathing room around each selectable package name.
+  static const licenseRow = EdgeInsets.symmetric(vertical: 14);
+
+  /// Separation between the package name, notice count and disclosure icon.
+  static const licenseGap = 8.0;
+
+  /// Space between paragraphs after reflowing lines from plain text files.
+  static const licenseParagraph = 14.0;
 
   /// Keeps the empty hint aligned with the first character of the document.
   static const editor = EdgeInsets.fromLTRB(22, 18, 22, 12);

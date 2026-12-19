@@ -248,7 +248,12 @@ void main() {
     await tester.ensureVisible(find.text('Licences'));
     await tester.tap(find.text('Licences'));
     await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Retour'), findsNothing);
+    expect(find.text('Licence de l’application'), findsOneWidget);
+    expect(find.text('Composants tiers'), findsOneWidget);
     expect(find.text('a_dependency'), findsOneWidget);
+    expect(find.text('2 mentions'), findsOneWidget);
     await tester.tap(find.text('Think Dumb').hitTestable());
     await tester.pumpAndSettle();
     expect(find.textContaining('GNU GENERAL PUBLIC LICENSE'), findsOneWidget);
@@ -257,6 +262,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('a_dependency'));
     await tester.pumpAndSettle();
+    expect(find.text('First notice'), findsOneWidget);
     expect(find.text('Second notice'), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
