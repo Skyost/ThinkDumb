@@ -7,6 +7,7 @@ import 'package:thinkdumb/constants/app_dimensions.dart';
 import 'package:thinkdumb/constants/app_spacing.dart';
 import 'package:thinkdumb/constants/app_typography.dart';
 import 'package:thinkdumb/i18n/translations.g.dart';
+import 'package:thinkdumb/platform/links.dart';
 
 /// A full-height writing surface. The empty hint is never part of the note.
 class NoteEditor extends StatelessWidget {
@@ -45,10 +46,15 @@ class NoteEditor extends StatelessWidget {
               child: Material(
                 type: MaterialType.transparency,
                 child: FleatherTheme(
-                  data: FleatherThemeData.fallback(context).copyWith(paragraph: block, lists: block),
+                  data: FleatherThemeData.fallback(context).copyWith(
+                    paragraph: block,
+                    lists: block,
+                    link: TextStyle(color: theme.colors.foreground, decoration: TextDecoration.underline),
+                  ),
                   child: FleatherEditor(
                     controller: controller,
                     editorKey: editorKey,
+                    onLaunchUrl: openLink,
                     expands: true,
                     autofocus: defaultTargetPlatform == TargetPlatform.linux,
                     padding: AppSpacing.editor,

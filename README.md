@@ -41,7 +41,7 @@ To change the appearance later, long-press the widget and choose the settings op
 
 Select the **ⓘ** button in the header to check the installed version and read how Think Dumb handles your note. The [privacy policy](PRIVACY.md) also explains how to delete local data and how system backups may affect it. Choose **Licenses** to read the GNU GPL v3 and third-party notices offline.
 
-Select text to apply **bold**, *italic*, ~~strikethrough~~ or a highlight. You can also choose a style before typing. The toolbar supports bullets and checklists, and the header keeps undo and redo within reach.
+Select text to apply **bold**, *italic*, ~~strikethrough~~ or a highlight. You can also choose a style before typing. The toolbar supports bullets and checklists, and the header keeps undo and redo within reach. To open a link, press <kbd>Ctrl</kbd> and click it on Linux, or long-press it on Android.
 
 | Keyboard shortcut | Action |
 | --- | --- |

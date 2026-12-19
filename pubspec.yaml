@@ -20,6 +20,7 @@ dependencies:
   path_provider: ^2.1.7
   slang: ^4.19.4
   slang_flutter: ^4.19.0
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   args: ^2.7.0
