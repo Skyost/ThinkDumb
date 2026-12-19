@@ -7,7 +7,7 @@
     <a href="#run-it-locally">Get started</a> ·
     <a href="#working-on-think-dumb">Development</a> ·
     <a href="CHANGELOG.md">Changelog</a> ·
-    <a href="LICENSE">MIT license</a>
+    <a href="LICENSE">GNU GPL v3</a>
   </p>
   <p>
     <a href="https://play.google.com/store/apps/details?id=fr.skyost.thinkdumb"><img src="docs/google-play.png" height="48" alt="Get Think Dumb on Google Play"></a>
@@ -35,7 +35,7 @@ The app opens straight to your note. Highlight a departure time, check off a sho
 
 **On Linux**, click the pin to keep the window above other apps for the current session. Launching Think Dumb again brings the same window forward. Some Wayland compositors may ignore the pin request.
 
-Select the **ⓘ** button in the header to check the installed version and read how Think Dumb handles your note. The [privacy policy](PRIVACY.md) also explains how to delete local data and how system backups may affect it. Choose **Licenses** to browse the app’s MIT license and third-party notices offline.
+Select the **ⓘ** button in the header to check the installed version and read how Think Dumb handles your note. The [privacy policy](PRIVACY.md) also explains how to delete local data and how system backups may affect it. Choose **Licenses** to read the GNU GPL v3 and third-party notices offline.
 
 Select text to apply **bold**, *italic*, ~~strikethrough~~ or a highlight. You can also choose a style before typing. The toolbar supports bullets and checklists, and the header keeps undo and redo within reach.
 
@@ -170,3 +170,9 @@ In **Settings → Secrets and variables → Actions**, add these four **reposito
 On Linux with Wayland, copy the encoded keystore to the clipboard with `base64 -w 0 /path/to/upload.jks | wl-copy --sensitive`. Paste it into the first secret. Keep the keystore and its encoded contents out of Git.
 
 The Android job creates a temporary keystore, sets `ANDROID_RELEASE_STORE_FILE`, and compares the signed APK’s certificate with the selected key before uploading. Local release builds without that path use the debug key. The Linux build uses no signing secrets. GitHub provides the token for attaching downloads.
+
+## License
+
+Copyright © 2027 Hugo DELAUNAY “Skyost”
+
+Think Dumb is free software. You can redistribute it and modify it under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`). Think Dumb comes without warranty to the extent permitted by law.

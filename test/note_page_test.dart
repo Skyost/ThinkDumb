@@ -199,7 +199,7 @@ void main() {
         appVersionProvider.overrideWith((_) => '2.3.4+56'),
         licensesProvider.overrideWith(
           (_) => const [
-            (package: 'thinkdumb', notices: ['MIT License']),
+            (package: 'thinkdumb', notices: ['GNU GENERAL PUBLIC LICENSE\nVersion 3, 29 June 2007']),
             (package: 'a_dependency', notices: ['First notice', 'Second notice']),
           ],
         ),
@@ -222,7 +222,8 @@ void main() {
     expect(find.text('a_dependency'), findsOneWidget);
     await tester.tap(find.text('Think Dumb').hitTestable());
     await tester.pumpAndSettle();
-    expect(find.text('MIT License'), findsOneWidget);
+    expect(find.textContaining('GNU GENERAL PUBLIC LICENSE'), findsOneWidget);
+    expect(find.textContaining('Version 3, 29 June 2007'), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pumpAndSettle();
     await tester.tap(find.text('a_dependency'));

@@ -1,6 +1,6 @@
 # Think Dumb terms of use
 
-**13 December 2026** · Hugo Delaunay (Skyost)
+**19 December 2026** · Hugo Delaunay (Skyost)
 
 Think Dumb is a free, open-source app for keeping a single note on Android or Linux. You can use it offline without an account.
 
@@ -16,9 +16,9 @@ Think Dumb does not sync your note between devices. The developer has no copy an
 
 ## Software license and liability
 
-The [MIT license](https://github.com/Skyost/ThinkDumb/blob/main/LICENSE) lets you use, copy, modify and distribute Think Dumb under its terms. Third-party components have their own licenses, available under **About → Licenses** in the app.
+Think Dumb is licensed under the [GNU General Public License, version 3 only](https://github.com/Skyost/ThinkDumb/blob/main/LICENSE) (`GPL-3.0-only`). You can find the [source code on GitHub](https://github.com/Skyost/ThinkDumb). Third-party components retain their own licenses. You can read all these licenses offline under **About → Licenses** in the app.
 
-The MIT license’s warranty disclaimer and limits on liability apply only to the extent permitted by law. These terms do not limit any rights or remedies you have under mandatory law.
+The GNU GPL v3 warranty disclaimer and limits on liability apply only to the extent permitted by law. These terms do not limit any rights or remedies you have under mandatory law.
 
 ## Contact
 

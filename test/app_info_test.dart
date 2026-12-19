@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -21,16 +23,20 @@ void main() {
   });
 
   test('the app comes first and all shared, additional and unlabelled notices survive', () async {
+    final String license = await File('LICENSE').readAsString();
     final List<PackageNotices> packages = await collectLicenses(
-      Stream.fromIterable(const [
-        LicenseEntryWithLineBreaks(['Zulu', 'alpha'], '  Keep indentation\n\nand line breaks'),
-        LicenseEntryWithLineBreaks(['thinkdumb'], 'MIT License'),
-        LicenseEntryWithLineBreaks([], 'Unknown author'),
-        LicenseEntryWithLineBreaks(['alpha'], 'Another notice'),
+      Stream.fromIterable([
+        const LicenseEntryWithLineBreaks(['Zulu', 'alpha'], '  Keep indentation\n\nand line breaks'),
+        LicenseEntryWithLineBreaks(const ['thinkdumb'], license),
+        const LicenseEntryWithLineBreaks([], 'Unknown author'),
+        const LicenseEntryWithLineBreaks(['alpha'], 'Another notice'),
       ]),
     );
     expect(packages.map((entry) => entry.package), ['thinkdumb', '', 'alpha', 'Zulu']);
-    expect(packages.first.notices, ['MIT License']);
+    expect(packages.first.notices, [license]);
+    expect(license, contains('GNU GENERAL PUBLIC LICENSE'));
+    expect(license, contains('Version 3, 29 June 2007'));
+    expect(license, contains('END OF TERMS AND CONDITIONS'));
     expect(packages[1].notices, ['Unknown author']);
     expect(packages[2].notices, ['  Keep indentation\n\nand line breaks', 'Another notice']);
     expect(packages.last.notices.single, packages[2].notices.first);

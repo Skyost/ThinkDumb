@@ -21,7 +21,7 @@ final FutureProvider<List<PackageNotices>> licensesProvider = FutureProvider.aut
   retry: (_, _) => null,
 );
 
-/// Groups shared notices under every covered package, keeping our MIT license first.
+/// Groups shared notices under every covered package, keeping the app's license first.
 Future<List<PackageNotices>> collectLicenses(Stream<LicenseEntry> entries) async {
   final byPackage = <String, List<String>>{};
   await for (final entry in entries) {
