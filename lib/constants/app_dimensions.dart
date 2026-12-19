@@ -48,8 +48,8 @@ abstract final class AppDimensions {
   /// Square dimensions of the preview icon.
   static const widgetIcon = 24.0;
 
-  /// Keeps the About dialog compact on wide desktop windows.
-  static const aboutConstraints = BoxConstraints(maxWidth: 380);
+  /// Keeps dialogs compact on wide desktop windows.
+  static const dialogConstraints = BoxConstraints(maxWidth: 380);
 
   /// Size of the shield next to the privacy heading.
   static const double privacyIcon = 16;

@@ -4,5 +4,9 @@
   "saved": "Enregistré",
   "saving": "Enregistrement…",
   "saveFailed": "Note non enregistrée",
-  "retry": "Réessayer"
+  "retry": "Réessayer",
+  "exitTitle": "Quitter sans enregistrer ?",
+  "exitWarning": "La note n’a pas pu être enregistrée. Si tu quittes maintenant, tes dernières modifications seront perdues.",
+  "exitAnyway": "Quitter quand même",
+  "exitCancel": "Revenir à la note"
 }

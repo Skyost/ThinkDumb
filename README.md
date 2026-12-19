@@ -60,7 +60,7 @@ The editor saves after 500 ms without a change. It also requests a save when the
 <summary><strong>How saving and recovery work</strong></summary>
 
 - The app writes each revision in order. It flushes a temporary file before renaming it over the previous copy.
-- If a save fails, keep the editor open and choose **Retry**. The draft stays in memory. If the file cannot be read at startup, Think Dumb leaves it untouched.
+- If a save fails, keep the editor open and choose **Retry**. The draft stays in memory. If you close the Linux window before a save succeeds, the app asks whether to quit without your latest changes. If the file cannot be read at startup, Think Dumb leaves it untouched.
 - The Android widget reads the same saved file and displays the formatted text in a scrollable list. A widget refresh can fail independently of a successful save. Reopening the app requests another refresh.
 
 </details>

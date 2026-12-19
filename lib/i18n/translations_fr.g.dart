@@ -205,6 +205,14 @@ class _Translations$storage$fr implements Translations$storage$en {
   String get saveFailed => 'Note non enregistrée';
   @override
   String get retry => 'Réessayer';
+  @override
+  String get exitTitle => 'Quitter sans enregistrer ?';
+  @override
+  String get exitWarning => 'La note n’a pas pu être enregistrée. Si tu quittes maintenant, tes dernières modifications seront perdues.';
+  @override
+  String get exitAnyway => 'Quitter quand même';
+  @override
+  String get exitCancel => 'Revenir à la note';
 }
 
 // Path: window

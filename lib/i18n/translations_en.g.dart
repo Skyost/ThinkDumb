@@ -263,6 +263,18 @@ class Translations$storage$en {
 
   /// en: 'Retry'
   String get retry => 'Retry';
+
+  /// en: 'Quit without saving?'
+  String get exitTitle => 'Quit without saving?';
+
+  /// en: 'Your note couldn’t be saved. If you quit now, you’ll lose your latest changes.'
+  String get exitWarning => 'Your note couldn’t be saved. If you quit now, you’ll lose your latest changes.';
+
+  /// en: 'Quit anyway'
+  String get exitAnyway => 'Quit anyway';
+
+  /// en: 'Back to note'
+  String get exitCancel => 'Back to note';
 }
 
 // Path: window

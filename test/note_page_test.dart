@@ -1,3 +1,5 @@
+import 'dart:ui' show AppExitResponse;
+
 import 'package:fleather/fleather.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -132,6 +134,32 @@ void main() {
     expect(store.writes.single, Note.capture(controller.document));
     expect(find.text('Enregistré'), findsOneWidget);
     await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('closing asks before discarding a note that cannot be saved', (tester) async {
+    final store = _Store()..failWrite = true;
+    await _open(tester, store);
+    _controller(tester).replaceText(0, 0, 'Vite');
+    await tester.pump();
+
+    // A second click on the window's close button must not open another dialog.
+    final List<Future<AppExitResponse>> kept = [tester.binding.handleRequestAppExit(), tester.binding.handleRequestAppExit()];
+    await tester.pumpAndSettle();
+    expect(find.byType(FDialog), findsOneWidget);
+    await tester.tap(find.text('Revenir à la note'));
+    await tester.pumpAndSettle();
+    expect(await Future.wait(kept), everyElement(AppExitResponse.cancel));
+    expect(_controller(tester).document.toPlainText(), 'Vite\n');
+
+    final Future<AppExitResponse> discarded = tester.binding.handleRequestAppExit();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Quitter quand même'));
+    await tester.pumpAndSettle();
+    expect(await discarded, AppExitResponse.exit);
+
+    store.failWrite = false;
+    expect(await tester.binding.handleRequestAppExit(), AppExitResponse.exit);
+    expect(store.writes, hasLength(1));
   });
 
   testWidgets('load error cannot overwrite a note and retry reopens the editor', (tester) async {

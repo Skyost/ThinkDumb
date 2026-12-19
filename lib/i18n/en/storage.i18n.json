@@ -4,5 +4,9 @@
   "saved": "Saved",
   "saving": "Saving…",
   "saveFailed": "Note not saved",
-  "retry": "Retry"
+  "retry": "Retry",
+  "exitTitle": "Quit without saving?",
+  "exitWarning": "Your note couldn’t be saved. If you quit now, you’ll lose your latest changes.",
+  "exitAnyway": "Quit anyway",
+  "exitCancel": "Back to note"
 }

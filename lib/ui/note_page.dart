@@ -10,6 +10,7 @@ import 'package:thinkdumb/constants/app_dimensions.dart';
 import 'package:thinkdumb/i18n/translations.g.dart';
 import 'package:thinkdumb/note/note.dart';
 import 'package:thinkdumb/note/note_controller.dart';
+import 'package:thinkdumb/ui/exit_dialog.dart';
 import 'package:thinkdumb/ui/note_controls.dart';
 import 'package:thinkdumb/ui/note_editor.dart';
 import 'package:thinkdumb/ui/recovery_view.dart';
@@ -67,6 +68,9 @@ class _SessionState extends ConsumerState<_Session> {
   /// Watches content edits including inline checkbox changes.
   late final StreamSubscription<ParchmentChange> _changes;
 
+  /// Shared by repeated close requests so each receives the same answer.
+  Future<bool>? _exitConfirmation;
+
   /// Connects document changes and platform lifecycle events to persistence.
   @override
   void initState() {
@@ -91,16 +95,18 @@ class _SessionState extends ConsumerState<_Session> {
     return _notes.flush();
   }
 
-  /// Keeps the window open if a pending edit still needs to reach disk.
+  /// Keeps the window open for pending edits. If saving fails, the user decides.
   Future<AppExitResponse> _onExitRequested() async {
     await _flush();
     if (!mounted) {
       return AppExitResponse.exit;
     }
-    return switch (ref.read(noteProvider).requireValue.status) {
-      SaveState.failed || SaveState.pending => AppExitResponse.cancel,
-      _ => AppExitResponse.exit,
+    final bool exit = switch (ref.read(noteProvider).requireValue.status) {
+      SaveState.failed => await (_exitConfirmation ??= confirmUnsavedExit(context).whenComplete(() => _exitConfirmation = null)),
+      SaveState.pending => false,
+      _ => true,
     };
+    return exit ? AppExitResponse.exit : AppExitResponse.cancel;
   }
 
   /// Stops lifecycle and document listeners before releasing the editor.

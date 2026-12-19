@@ -96,7 +96,7 @@ Future<void> showAppAbout(BuildContext context) => showFDialog<void>(
   builder: (context, _, animation) => FDialog(
     animation: animation,
     semanticsLabel: context.t.about.title(app: AppConstants.name),
-    constraints: AppDimensions.aboutConstraints,
+    constraints: AppDimensions.dialogConstraints,
     style: const .delta(insetPadding: .value(AppSpacing.dialogMargin)),
     builder: (_, _) => const _AboutContent(),
   ),
