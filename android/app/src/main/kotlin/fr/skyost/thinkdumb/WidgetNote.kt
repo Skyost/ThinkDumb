@@ -7,8 +7,10 @@ import android.text.SpannableStringBuilder
 import android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
 import android.text.TextUtils
 import android.text.style.BackgroundColorSpan
+import android.text.style.RelativeSizeSpan
 import android.text.style.StrikethroughSpan
 import android.text.style.StyleSpan
+import android.text.style.UnderlineSpan
 import org.json.JSONArray
 import org.json.JSONException
 import java.io.File
@@ -37,6 +39,9 @@ internal object WidgetNote {
 
     /** Room for a row's RemoteViews layout, text style, and click action. */
     private const val ROW_OVERHEAD = 512
+
+    /** Scales of the three Markdown headings, kept modest for narrow widgets. */
+    private val HEADING_SCALES = listOf(1.5f, 1.3f, 1.15f)
 
     /** Measures the encoded spans as well as text. A fixed character limit would
      * lose the tail of long notes and underestimate heavily formatted paragraphs. */
@@ -108,9 +113,10 @@ internal object WidgetNote {
         }
     }
 
-    /** Parchment stores inline styles on text, but list styles on the terminating newline. */
+    /** Parchment stores inline styles on text, but line styles on the terminating newline. */
     private fun renderPreview(operations: JSONArray): CharSequence {
         val text = SpannableStringBuilder()
+        val prefixes = LinePrefixes()
         var lineStart = 0
         for (index in 0 until operations.length()) {
             val operation = operations.getJSONObject(index)
@@ -124,6 +130,7 @@ internal object WidgetNote {
                 if (style.optBoolean("b")) span(StyleSpan(Typeface.BOLD))
                 if (style.optBoolean("i")) span(StyleSpan(Typeface.ITALIC))
                 if (style.optBoolean("s")) span(StrikethroughSpan())
+                if (style.optBoolean("u") || style.has("a")) span(UnderlineSpan())
                 if (style.has("bg")) span(BackgroundColorSpan(style.optLong("bg").toInt()))
             }
             // One insert may include several consecutive line breaks.
@@ -131,13 +138,20 @@ internal object WidgetNote {
             for (character in insert) {
                 end++
                 if (character != '\n') continue
-                val prefix = when (style?.optString("block")) {
-                    "ul" -> "•  "
-                    "cl" -> if (style.optBoolean("checked")) "☑  " else "☐  "
-                    else -> ""
-                }
+                val prefix = prefixes.next(
+                    style?.optString("block"),
+                    style?.optInt("indent") ?: 0,
+                    style?.optBoolean("checked") ?: false,
+                )
                 if (prefix.isNotEmpty()) text.insert(lineStart, prefix)
                 end += prefix.length
+                val heading = style?.optInt("heading") ?: 0
+                if (heading > 0) {
+                    text.setSpan(StyleSpan(Typeface.BOLD), lineStart, end, SPAN_EXCLUSIVE_EXCLUSIVE)
+                    HEADING_SCALES.getOrNull(heading - 1)?.let {
+                        text.setSpan(RelativeSizeSpan(it), lineStart, end, SPAN_EXCLUSIVE_EXCLUSIVE)
+                    }
+                }
                 lineStart = end
             }
         }
