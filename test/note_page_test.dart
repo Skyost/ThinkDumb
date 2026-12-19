@@ -213,7 +213,7 @@ void main() {
     await tester.tap(_tool('À propos de Think Dumb'));
     await tester.pumpAndSettle();
     expect(find.text('Version 2.3.4+56'), findsOneWidget);
-    expect(find.text('Règles de confidentialité'), findsOneWidget);
+    expect(find.textContaining('sans collecte ni partage de données'), findsOneWidget);
     expect(find.textContaining('lire toute ta note'), findsOneWidget);
     expect(find.textContaining('Efface les données'), findsOneWidget);
     expect(find.textContaining('skyost.eu/#contact'), findsOneWidget);
@@ -261,7 +261,7 @@ void main() {
     await tester.tap(_tool('About Think Dumb'));
     await tester.pumpAndSettle();
     expect(find.text('Version unavailable'), findsOneWidget);
-    expect(find.text('Privacy policy'), findsOneWidget);
+    expect(find.textContaining('The app doesn’t collect or share your data.'), findsOneWidget);
     expect(find.textContaining('scroll through the entire note'), findsNothing);
     expect(find.textContaining('Android may'), findsNothing);
     tester.platformDispatcher.textScaleFactorTestValue = 2;

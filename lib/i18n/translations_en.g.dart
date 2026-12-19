@@ -63,9 +63,6 @@ class Translations$about$en {
   /// en: 'Version unavailable'
   String get versionUnavailable => 'Version unavailable';
 
-  /// en: 'Privacy policy'
-  String get privacy => 'Privacy policy';
-
   /// en: 'Think Dumb saves your note on this device without encrypting it. The app doesn’t collect or share your data.'
   String get storage => 'Think Dumb saves your note on this device without encrypting it. The app doesn’t collect or share your data.';
 
@@ -75,8 +72,8 @@ class Translations$about$en {
   /// en: 'Clear the app’s storage to delete the note and widget settings. Android may back them up or transfer them to another device, depending on your settings.'
   String get androidStorage => 'Clear the app’s storage to delete the note and widget settings. Android may back them up or transfer them to another device, depending on your settings.';
 
-  /// en: 'Contact Hugo Delaunay (Skyost) at skyost.eu/#contact.'
-  String get contact => 'Contact Hugo Delaunay (Skyost) at skyost.eu/#contact.';
+  /// en: 'Contact Skyost at skyost.eu/#contact.'
+  String get contact => 'Contact Skyost at skyost.eu/#contact.';
 
   /// en: 'Licenses'
   String get licenses => 'Licenses';

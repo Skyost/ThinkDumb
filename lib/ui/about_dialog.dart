@@ -52,15 +52,6 @@ class _AboutContent extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: AppSpacing.dialogGap,
             children: [
-              Row(
-                spacing: AppSpacing.dialogGap,
-                children: [
-                  const Icon(FLucideIcons.shieldCheck, size: AppDimensions.privacyIcon),
-                  Expanded(
-                    child: Text(strings.privacy, style: theme.typography.body.sm.copyWith(fontWeight: FontWeight.w600)),
-                  ),
-                ],
-              ),
               Text(strings.storage, style: theme.typography.body.sm),
               if (defaultTargetPlatform == TargetPlatform.android) ...[
                 Text(strings.widget, style: theme.typography.body.sm),
