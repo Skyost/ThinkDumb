@@ -47,6 +47,19 @@ enum WidgetSaveState {
 /// An immutable draft belongs to just one Android configuration activity.
 typedef WidgetDraft = ({bool showTitle, WidgetTextSize size, int opacity, WidgetPalette theme, WidgetPaper tint, WidgetSaveState status});
 
+/// Changes selected options while preserving the rest of the appearance.
+extension WidgetDraftCopy on WidgetDraft {
+  /// Returns a new draft with the supplied values.
+  WidgetDraft copyWith({bool? showTitle, WidgetTextSize? size, int? opacity, WidgetPalette? theme, WidgetPaper? tint, WidgetSaveState? status}) => (
+    showTitle: showTitle ?? this.showTitle,
+    size: size ?? this.size,
+    opacity: opacity ?? this.opacity,
+    theme: theme ?? this.theme,
+    tint: tint ?? this.tint,
+    status: status ?? this.status,
+  );
+}
+
 /// Loads preferences for the launcher-supplied ID without opening the editor.
 final widgetSettingsProvider = AsyncNotifierProvider<WidgetSettings, WidgetDraft>(
   WidgetSettings.new,
@@ -91,14 +104,7 @@ class WidgetSettings extends AsyncNotifier<WidgetDraft> {
     if (current.status == .saving) {
       return;
     }
-    state = AsyncData((
-      showTitle: showTitle ?? current.showTitle,
-      size: size ?? current.size,
-      opacity: opacity ?? current.opacity,
-      theme: theme ?? current.theme,
-      tint: tint ?? current.tint,
-      status: WidgetSaveState.editing,
-    ));
+    state = AsyncData(current.copyWith(showTitle: showTitle, size: size, opacity: opacity, theme: theme, tint: tint, status: .editing));
   }
 
   /// Resets the draft only. Cancelling still leaves the installed widget intact.
@@ -116,17 +122,7 @@ class WidgetSettings extends AsyncNotifier<WidgetDraft> {
       return;
     }
 
-    /// Preserves the submitted appearance while the native call is in flight.
-    WidgetDraft withStatus(WidgetSaveState status) => (
-      showTitle: draft.showTitle,
-      size: draft.size,
-      opacity: draft.opacity,
-      theme: draft.theme,
-      tint: draft.tint,
-      status: status,
-    );
-
-    state = AsyncData(withStatus(.saving));
+    state = AsyncData(draft.copyWith(status: .saving));
     try {
       await _channel.invokeMethod<void>('save', {
         'showTitle': draft.showTitle,
@@ -137,7 +133,7 @@ class WidgetSettings extends AsyncNotifier<WidgetDraft> {
       });
     } on PlatformException {
       if (ref.mounted) {
-        state = AsyncData(withStatus(.failed));
+        state = AsyncData(draft.copyWith(status: .failed));
       }
     }
   }
