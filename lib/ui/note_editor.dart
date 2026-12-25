@@ -1,5 +1,4 @@
 import 'package:fleather/fleather.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart' show Material, MaterialType;
@@ -8,6 +7,7 @@ import 'package:thinkdumb/constants/app_spacing.dart';
 import 'package:thinkdumb/constants/app_typography.dart';
 import 'package:thinkdumb/i18n/translations.g.dart';
 import 'package:thinkdumb/platform/links.dart';
+import 'package:thinkdumb/platform/target.dart';
 
 /// A full-height writing surface. The empty hint is never part of the note.
 class NoteEditor extends StatelessWidget {
@@ -56,7 +56,7 @@ class NoteEditor extends StatelessWidget {
                     editorKey: editorKey,
                     onLaunchUrl: openLink,
                     expands: true,
-                    autofocus: defaultTargetPlatform == TargetPlatform.linux,
+                    autofocus: isDesktop,
                     padding: AppSpacing.editor,
                   ),
                 ),

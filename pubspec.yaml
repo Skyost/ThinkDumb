@@ -1,5 +1,5 @@
 name: thinkdumb
-description: "A single, autosaved rich-text note for Android and Linux."
+description: "A single, autosaved rich-text note for Android, iOS, Linux, macOS and Windows."
 repository: https://github.com/Skyost/ThinkDumb
 publish_to: 'none'
 version: 0.1.2+4
@@ -27,7 +27,7 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
-  image: ^4.13.1
+  image: ^4.14.0
   release: ^0.3.0
 
 flutter:

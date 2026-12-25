@@ -44,7 +44,7 @@ void main() {
     expect(loaded.encode(), encoded);
     await store.write(Note.empty());
     expect(await store.read(), Note.empty());
-    expect(directory.listSync().single.path, endsWith('/note.json'));
+    expect(directory.listSync().single.uri, directory.uri.resolve('note.json'));
   });
 
   test('a malformed or incomplete file is never silently replaced', () async {

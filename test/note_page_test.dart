@@ -69,6 +69,64 @@ FleatherController _controller(WidgetTester tester) => tester.widget<FleatherEdi
 
 /// Exercises the editor across input modes, lifecycle events and locales.
 void main() {
+  for (final TargetPlatform platform in [TargetPlatform.linux, TargetPlatform.windows, TargetPlatform.macOS]) {
+    testWidgets('$platform focuses the editor and reflects accepted pin requests', (tester) async {
+      debugDefaultTargetPlatformOverride = platform;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      const channel = MethodChannel('fr.skyost.thinkdumb/window');
+      final requests = <bool>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
+        expect(call.method, 'keepAbove');
+        requests.add(call.arguments as bool);
+        if (requests.length == 2) {
+          throw PlatformException(code: 'keepAbove');
+        }
+        return null;
+      });
+
+      await tester.binding.setSurfaceSize(const Size(320, 220));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await _open(tester, _Store());
+      expect(tester.widget<FleatherEditor>(find.byType(FleatherEditor)).autofocus, isTrue);
+      await tester.tap(_tool('Garder au premier plan'));
+      await tester.pumpAndSettle();
+      await tester.tap(_tool('Désépingler la fenêtre'));
+      await tester.pumpAndSettle();
+      expect(_tool('Désépingler la fenêtre'), findsOneWidget);
+      await tester.tap(_tool('Désépingler la fenêtre'));
+      await tester.pumpAndSettle();
+      expect(_tool('Garder au premier plan'), findsOneWidget);
+      expect(requests, [true, false, false]);
+    });
+  }
+
+  for (final TargetPlatform platform in [TargetPlatform.macOS, TargetPlatform.iOS, TargetPlatform.windows]) {
+    testWidgets('$platform saves immediately with the platform keyboard shortcut', (tester) async {
+      debugDefaultTargetPlatformOverride = platform;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      final store = _Store();
+      await _open(tester, store);
+      if (platform == TargetPlatform.iOS) {
+        expect(_tool('Garder au premier plan'), findsNothing);
+        expect(tester.widget<FleatherEditor>(find.byType(FleatherEditor)).autofocus, isFalse);
+        await tester.tap(find.byType(FleatherEditor));
+        await tester.pump();
+      }
+
+      final FleatherController editor = _controller(tester);
+      editor.replaceText(0, 0, 'Train', selection: const TextSelection.collapsed(offset: 5));
+      await tester.pump();
+      expect(store.writes, isEmpty);
+      final LogicalKeyboardKey modifier = platform == TargetPlatform.windows ? LogicalKeyboardKey.controlLeft : LogicalKeyboardKey.metaLeft;
+      await tester.sendKeyDownEvent(modifier);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyS);
+      await tester.sendKeyUpEvent(modifier);
+      await tester.pump();
+      expect(store.writes.single, Note.capture(editor.document));
+      await tester.pump(const Duration(seconds: 1));
+    });
+  }
+
   testWidgets('typing is debounced, selection does not write, and the active draft survives a locale change', (tester) async {
     final store = _Store();
     await _open(tester, store);

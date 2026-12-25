@@ -1,10 +1,10 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:forui/forui.dart';
 import 'package:thinkdumb/constants/app_constants.dart';
 import 'package:thinkdumb/constants/app_dimensions.dart';
 import 'package:thinkdumb/constants/app_spacing.dart';
 import 'package:thinkdumb/constants/app_typography.dart';
+import 'package:thinkdumb/platform/target.dart';
 import 'package:thinkdumb/ui/note_logo.dart';
 
 /// Shared header for the editor, widget configuration and license browser.
@@ -121,7 +121,7 @@ class AppTool extends StatelessWidget {
     tipBuilder: (context, _) => Text(label),
     child: FButton.icon(
       variant: selected ? .primary : .ghost,
-      size: defaultTargetPlatform == TargetPlatform.linux ? .lg : .md,
+      size: isDesktop ? .lg : .md,
       semanticsLabel: label,
       selected: selected,
       onPress: onPress,

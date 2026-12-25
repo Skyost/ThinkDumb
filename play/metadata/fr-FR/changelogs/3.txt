@@ -1,5 +1,0 @@
-📝 THINK DUMB ARRIVE SUR GOOGLE PLAY (v0.1.1)
-
-• Retrouve ton pense-bête dès l’ouverture. Il s’enregistre automatiquement sur ton appareil, même hors connexion.
-• Surligne un horaire, fais ta liste de courses et coche les articles au fil des rayons.
-• Ajoute le widget à ton écran d’accueil pour garder ta note sous les yeux. Touche-le pour la modifier.

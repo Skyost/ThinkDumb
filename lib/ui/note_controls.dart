@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:fleather/fleather.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show StreamProviderFamily;
@@ -12,6 +11,7 @@ import 'package:thinkdumb/constants/app_dimensions.dart';
 import 'package:thinkdumb/constants/app_spacing.dart';
 import 'package:thinkdumb/i18n/translations.g.dart';
 import 'package:thinkdumb/note/note_controller.dart';
+import 'package:thinkdumb/platform/target.dart';
 import 'package:thinkdumb/platform/window_pin.dart';
 import 'package:thinkdumb/ui/about_dialog.dart';
 import 'package:thinkdumb/ui/app_chrome.dart';
@@ -94,7 +94,7 @@ class NoteHeader extends ConsumerWidget {
           icon: FLucideIcons.info,
           onPress: () => showAppAbout(context),
         ),
-        if (defaultTargetPlatform == TargetPlatform.linux) const _PinButton(),
+        if (isDesktop) const _PinButton(),
       ],
       message: error == null
           ? null
@@ -120,7 +120,7 @@ class NoteHeader extends ConsumerWidget {
   }
 }
 
-/// Linux action that asks the window manager to keep the note visible.
+/// Desktop action that asks the window manager to keep the note visible.
 class _PinButton extends ConsumerWidget {
   /// Creates a window pin action for this session.
   const _PinButton();

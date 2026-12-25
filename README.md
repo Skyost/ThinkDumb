@@ -1,9 +1,10 @@
 <div align="center">
   <img src="docs/icon.svg" width="82" height="82" alt="">
   <h1>Think Dumb</h1>
-  <p><strong>One sticky note for Android and Linux.</strong><br>
+  <p><strong>One sticky note for Android, iOS, Linux, macOS and Windows.</strong><br>
   Open it, jot something down, and pick up where you left off.</p>
   <p>
+    <a href="https://github.com/Skyost/ThinkDumb/releases/latest">Downloads</a> ·
     <a href="#run-it-locally">Get started</a> ·
     <a href="#working-on-think-dumb">Development</a> ·
     <a href="CHANGELOG.md">Changelog</a> ·
@@ -37,11 +38,11 @@ Each widget has its own appearance. Choose one of seven paper colours, adjust th
 
 To change the appearance later, long-press the widget and choose the settings option. If your launcher doesn't offer it, remove the widget and add it again. Your note stays in the app. You can preview changes and reset the controls to their defaults before choosing **Save**.
 
-**On Linux**, click the pin to keep the window above other apps for the current session. Launching Think Dumb again brings the same window forward. Some Wayland compositors may ignore the pin request.
+**On Linux, macOS and Windows**, click the pin to keep the window above other apps for the current session. Launching Think Dumb again brings the same window forward. Some Wayland compositors may ignore the pin request.
 
 Select the **ⓘ** button in the header to check the installed version and read how Think Dumb handles your note. The [privacy policy](PRIVACY.md) also explains how to delete local data and how system backups may affect it. Choose **Licenses** to read the GNU GPL v3 and third-party notices offline.
 
-Select text to apply **bold**, *italic*, ~~strikethrough~~ or a highlight. You can also choose a style before typing. The toolbar supports bullets and checklists, and the header keeps undo and redo within reach. To open a link, press <kbd>Ctrl</kbd> and click it on Linux, or long-press it on Android.
+Select text to apply **bold**, *italic*, ~~strikethrough~~ or a highlight. You can also choose a style before typing. The toolbar supports bullets and checklists, and the header keeps undo and redo within reach. To open a link, long-press it on Android or iOS, or hold <kbd>Ctrl</kbd> while clicking on desktop. Use <kbd>⌘</kbd> for clicks on macOS and for the shortcuts below on Apple keyboards.
 
 | Keyboard shortcut | Action |
 | --- | --- |
@@ -52,7 +53,13 @@ Select text to apply **bold**, *italic*, ~~strikethrough~~ or a highlight. You c
 
 ## Where your note lives
 
-Think Dumb saves your text and formatting as an unencrypted Parchment Delta in `note.json` in the app’s support directory. On Linux the usual location is `~/.local/share/fr.skyost.thinkdumb/note.json`. There’s no account or cross-device sync.
+Think Dumb saves your text and formatting as an unencrypted Parchment Delta in `note.json` in the app’s support directory. There’s no account or cross-device sync. The table shows where to find the file on desktop.
+
+| Platform | Note file |
+| --- | --- |
+| Linux | `~/.local/share/fr.skyost.thinkdumb/note.json` |
+| macOS | `~/Library/Containers/fr.skyost.thinkdumb/Data/Library/Application Support/fr.skyost.thinkdumb/note.json` |
+| Windows | `%APPDATA%\Skyost\Think Dumb\note.json` |
 
 The editor saves after 500 ms without a change. It also requests a save when the app loses focus, moves to the background or receives a close request. A forced shutdown can interrupt an unfinished save.
 
@@ -60,21 +67,21 @@ The editor saves after 500 ms without a change. It also requests a save when the
 <summary><strong>How saving and recovery work</strong></summary>
 
 - The app writes each revision in order. It flushes a temporary file before renaming it over the previous copy.
-- If a save fails, keep the editor open and choose **Retry**. The draft stays in memory. If you close the Linux window before a save succeeds, the app asks whether to quit without your latest changes. If the file cannot be read at startup, Think Dumb leaves it untouched.
+- If a save fails, keep the editor open and choose **Retry**. The draft stays in memory. If you close the desktop window before a save succeeds, the app asks whether to quit without your latest changes. If the file cannot be read at startup, Think Dumb leaves it untouched.
 - The Android widget reads the same saved file and displays the formatted text in a scrollable list. A widget refresh can fail independently of a successful save. Reopening the app requests another refresh.
 
 </details>
 
 ## Run it locally
 
-Use Flutter 3.50 or later with Dart 3.14.2 or later in the 3.x series. Set up the Linux desktop or Android toolchain for your target.
+Use Flutter 3.50 or later with Dart 3.14.2 or later in the 3.x series. Set up the Flutter toolchain for your target, then run these commands from the project root.
 
 ```sh
 flutter pub get
 flutter run -d linux
 ```
 
-For Android, run `flutter devices`, then `flutter run -d <device-id>` with the ID of your phone or emulator.
+For Windows or macOS, replace `linux` with `windows` or `macos` on the corresponding host. For Android or iOS, run `flutter devices`, then `flutter run -d <device-id>` with the ID of your device, emulator or simulator. The Apple targets require Xcode on macOS and target iOS 15+ and macOS 12+. For a physical iOS device, select a signing team for Runner in `ios/Runner.xcworkspace`.
 
 ## Working on Think Dumb
 
@@ -87,7 +94,7 @@ The editor uses **ForUI** controls and a **Fleather** document. The editing sess
 | Note and persistence | [Immutable snapshots, save queue and disk storage](lib/note/) |
 | About | [Installed version and bundled licenses](lib/about/) |
 | Editor | [Page lifecycle, rich text and toolbar](lib/ui/) |
-| Platform integration | [Dart adapters](lib/platform/), [Android widget](android/app/src/main/), [Linux window](linux/runner/) |
+| Platform integration | [Dart adapters](lib/platform/), [Android widget](android/app/src/main/), [iOS](ios/Runner/), [Linux](linux/runner/), [macOS](macos/Runner/), [Windows](windows/runner/) |
 | Verification | [Storage, controller, localization and widget tests](test/) |
 
 Document private and public declarations. Put fields before constructors, then methods. Place top-level functions after the types they use. Keep Flutter styling in `lib/constants/`, native widget sizes and colors in [Android resources](android/app/src/main/res/values/), and GTK defaults in [window_constants.h](linux/runner/window_constants.h).
@@ -111,7 +118,7 @@ dart run tool/screenshots.dart
 dart run tool/screenshots.dart --locale fr --output build/screenshots
 ```
 
-The [screenshot tool](tool/screenshots.dart) renders the actual editor in Flutter’s headless test engine. The first command writes eight PNGs to [docs/screenshots](docs/screenshots/) across both platforms, languages and themes. The second writes only the four French images to a separate directory.
+The [screenshot tool](tool/screenshots.dart) renders the actual editor in Flutter’s headless test engine. The first command writes eight PNGs to [docs/screenshots](docs/screenshots/) for Android and Linux in both languages and themes. The second writes only the four French images to a separate directory.
 
 The renderer uses [sample notes](tool/screenshots/notes/) and an in-memory store. It never opens your note or publishes a widget preview. The [home screen image](docs/android-widget-fr.png) above was captured separately on an Android emulator. To refresh it, add the widget to a test launcher and take a device screenshot.
 
@@ -126,7 +133,7 @@ Open `build/google-play/metadata/preview-fr-FR.png` or `preview-en-US.png` to re
 
 Edit the captions and sample notes in [play-en.json](tool/screenshots/notes/play-en.json) and [play-fr.json](tool/screenshots/notes/play-fr.json). The first screen shares the README itinerary. The other editor screens show a shopping list and a change of plans. The widget uses [real launcher captures](tool/screenshots/widget/) because Flutter’s test engine cannot display Android widgets. To refresh those inputs, capture the whole 1080 × 1920 home screen on a test device with a sample note in the matching language.
 
-The generator runs locally without a phone or a Play account. Store descriptions and notes by Android version code live in [play/metadata](play/metadata/). To validate the text and the generated images together, run the following commands after generating the full set.
+The generator runs locally without a phone or a Play account. Git ignores the local `play/` directory. If you have the store descriptions and release notes in `play/metadata/`, validate them together with the generated images after generating the full set.
 
 ```sh
 cp -R play/metadata/. build/google-play/metadata/
@@ -158,7 +165,17 @@ The [public privacy policy](https://gmr.skyost.eu/Skyost/ThinkDumb/main/PRIVACY.
 
 ### GitHub builds
 
-Run [Release builds](.github/workflows/release.yml) from the **Actions** tab to test a build. Changes to `.github/workflows/release.yml` on `main` also trigger a build. The workflow checks the generated Dart and Android translations, formatting, static analysis and tests. It then builds `thinkdumb-android.apk` and `thinkdumb-linux-x64.tar.gz` in parallel. Actions keeps the downloads for seven days.
+Run [Release builds](.github/workflows/release.yml) from the **Actions** tab to test a build. Changes to `.github/workflows/release.yml` on `main` also trigger a build. The workflow checks the generated Dart and Android translations, formatting, static analysis and tests. It then builds all five platforms in parallel and runs the disk storage tests again on Windows and macOS. Actions keeps the four downloads for seven days.
+
+| Target | GitHub release download | How to use it |
+| --- | --- | --- |
+| Android | `thinkdumb-android.apk` | Install the signed APK. |
+| Linux x64 | `thinkdumb-linux-x64.tar.gz` | Extract the archive and run `thinkdumb/thinkdumb`. |
+| Windows x64 | `thinkdumb-windows-x64.zip` | Extract the entire ZIP and run `thinkdumb.exe`. Keep the DLLs and `data` folder next to it. |
+| macOS | `thinkdumb-macos.zip` | Extract `Think Dumb.app` and move it to Applications. |
+| iOS | Build check only | The workflow compiles for devices without signing. Installation requires a signed build. |
+
+The Windows binary is unsigned. The macOS app uses ad hoc signing without Developer ID or notarization. Windows and macOS may display a warning or block the first launch.
 
 Publishing a GitHub release also runs the workflow and attaches each successful build to that release. A tag push alone does not trigger it. You can rerun a failed build without replacing downloads that already uploaded successfully.
 

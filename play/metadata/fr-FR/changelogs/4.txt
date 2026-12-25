@@ -1,5 +1,0 @@
-📝 QUOI DE NEUF DANS THINK DUMB ?
-• Fais défiler toute ta note depuis l’écran d’accueil.
-• Personnalise chaque widget en choisissant la couleur et l’opacité du fond, la taille du texte et la visibilité du titre et de l’icône.
-• Le widget affiche désormais les titres, les listes numérotées, les citations et les retraits.
-• Depuis ta note, ouvre les liens dans ton navigateur ou ton appli de messagerie.

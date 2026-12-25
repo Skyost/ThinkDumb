@@ -1,11 +1,11 @@
 import 'package:fleather/fleather.dart' show FleatherLocalizations;
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:forui/forui.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:thinkdumb/constants/app_colors.dart';
 import 'package:thinkdumb/constants/app_constants.dart';
 import 'package:thinkdumb/i18n/translations.g.dart';
+import 'package:thinkdumb/platform/target.dart';
 import 'package:thinkdumb/ui/note_page.dart';
 import 'package:thinkdumb/ui/widget_settings_page.dart';
 
@@ -22,7 +22,7 @@ class ThinkDumbApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = MediaQuery.platformBrightnessOf(context) == Brightness.dark;
     final FPlatformThemeData palette = dark ? FTheme.neutral.dark : FTheme.neutral.light;
-    final FThemeData theme = (defaultTargetPlatform == TargetPlatform.linux ? palette.desktop : palette.touch).copyWith(
+    final FThemeData theme = (isDesktop ? palette.desktop : palette.touch).copyWith(
       scaffoldStyle: .delta(backgroundColor: dark ? AppColors.paperDark : AppColors.paperLight),
     );
     return MaterialApp(

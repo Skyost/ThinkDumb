@@ -10,6 +10,7 @@ import 'package:thinkdumb/constants/app_dimensions.dart';
 import 'package:thinkdumb/i18n/translations.g.dart';
 import 'package:thinkdumb/note/note.dart';
 import 'package:thinkdumb/note/note_controller.dart';
+import 'package:thinkdumb/platform/target.dart';
 import 'package:thinkdumb/ui/exit_dialog.dart';
 import 'package:thinkdumb/ui/note_controls.dart';
 import 'package:thinkdumb/ui/note_editor.dart';
@@ -122,7 +123,7 @@ class _SessionState extends ConsumerState<_Session> {
   @override
   Widget build(BuildContext context) => CallbackShortcuts(
     bindings: {
-      const SingleActivator(LogicalKeyboardKey.keyS, control: true): _flush,
+      SingleActivator(LogicalKeyboardKey.keyS, control: !usesCommandKey, meta: usesCommandKey): _flush,
       // Fleather uses Tab for indentation. F6 moves to the format controls.
       const SingleActivator(LogicalKeyboardKey.f6): () => FocusScope.of(context).nextFocus(),
     },

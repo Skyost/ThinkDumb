@@ -12,7 +12,7 @@ class NoteStore {
   const NoteStore({this.directory = getApplicationSupportDirectory});
 
   /// Resolves the canonical file next to the temporary save file.
-  Future<File> _file() async => File('${(await directory()).path}/note.json');
+  Future<File> _file() async => File.fromUri((await directory()).uri.resolve('note.json'));
 
   /// Only a missing file is a new note. Never replace unreadable data with an
   /// empty editor that could subsequently autosave over it.
@@ -29,7 +29,7 @@ class NoteStore {
   }
 
   /// Replace the previous file only after flushing a complete Delta to disk.
-  /// Android and Linux both support atomic rename on the same filesystem.
+  /// Keep the staging file on the same filesystem as the saved note.
   Future<void> write(Note snapshot) async {
     final File file = await _file();
     await file.parent.create(recursive: true);
