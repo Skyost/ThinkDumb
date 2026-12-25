@@ -1,5 +1,11 @@
 # 📰 Think Dumb changelog
 
+## v0.2.0
+Released on December 25, 2026.
+
+* **FEAT**: Now supporting Windows, macOS and iOS. ([#c107586](https://github.com/Skyost/ThinkDumb/commit/c107586))
+* **DOCS**: Simplified the README and added a contributing guide. ([#6d81510](https://github.com/Skyost/ThinkDumb/commit/6d81510))
+
 ## v0.1.2
 Released on December 19, 2026.
 

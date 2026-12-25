@@ -2,7 +2,7 @@ name: thinkdumb
 description: "A single, autosaved rich-text note for Android, iOS, Linux, macOS and Windows."
 repository: https://github.com/Skyost/ThinkDumb
 publish_to: 'none'
-version: 0.1.2+4
+version: 0.2.0+5
 
 environment:
   sdk: ^3.14.2
